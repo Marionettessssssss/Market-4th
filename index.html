@@ -1791,14 +1791,29 @@ document.querySelectorAll('.ch-header button').forEach(el => {
 
 // ==================== STATE & LOCALSTORAGE ====================
 const STORAGE_KEY = "mkt_disruptive_study_guide_v1";
-let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
-  typed: {},        // { c1q1: "user typed answer" }
-  revealed: {},     // { c1q1: true }
-  mastered: {},     // { c1q1: true }
-  aiGrades: {},     // { c1q1: { score, feedback, improved } }
-  examMode: false,  // false = Practice (can reveal anytime), true = Exam Simulation (locks answer reveal until Submit Chapter)
-  submitted: {},    // { ch1: true }
+const defaultState = {
+  typed: {},
+  revealed: {},
+  mastered: {},
+  aiGrades: {},
+  examMode: false,
+  submitted: {},
   theme: "light"
+};
+let parsedSaved = {};
+try {
+  parsedSaved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {};
+} catch (e) {
+  parsedSaved = {};
+}
+let state = {
+  ...defaultState,
+  ...parsedSaved,
+  typed: parsedSaved.typed || {},
+  revealed: parsedSaved.revealed || {},
+  mastered: parsedSaved.mastered || {},
+  aiGrades: parsedSaved.aiGrades || {},
+  submitted: parsedSaved.submitted || {}
 };
 
 function saveState() {
@@ -1993,8 +2008,8 @@ function renderQuiz(ch) {
           </div>
           <span style="font-size:0.78rem; color:var(--text-muted);" id="saved-hint-${item.id}">${savedText.trim() ? '💾 บันทึกคำตอบแล้ว' : ''}</span>
         </div>
-        <div class="ai-feedback-box ${state.aiGrades[item.id] ? 'show' : ''}" id="ai-box-${item.id}">
-          ${state.aiGrades[item.id] ? formatAIFeedback(state.aiGrades[item.id]) : ''}
+        <div class="ai-feedback-box ${(state.aiGrades && state.aiGrades[item.id]) ? 'show' : ''}" id="ai-box-${item.id}">
+          ${(state.aiGrades && state.aiGrades[item.id]) ? formatAIFeedback((state.aiGrades && state.aiGrades[item.id])) : ''}
         </div>
         <div class="explanation ${isRevealed ? 'show' : ''}">
           ${item.ans_html}
