@@ -42,33 +42,60 @@ export async function onRequestPost(context) {
   "sampleTip": "<ตัวอย่างแนวทางการเขียนสรุปสั้นๆ ที่กระชับและได้ใจความ>"
 }`;
 
-    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`;
+    const modelsToTry = [
+      "models/gemini-3.8-flash",
+      "models/gemini-2.5-flash-lite",
+      "models/gemini-2.5-flash"
+    ];
 
-    const geminiRes = await fetch(geminiUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          temperature: 0.3,
-          responseMimeType: "application/json"
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    let lastErrorStatus = 503;
+    let lastErrorText = "";
+
+    for (const modelName of modelsToTry) {
+      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${apiKey}`;
+
+      // Retry up to 2 times per model on transient 429/503/504 errors
+      for (let attempt = 0; attempt < 2; attempt++) {
+        if (attempt > 0) {
+          await sleep(600 * attempt);
         }
-      })
-    });
 
-    if (!geminiRes.ok) {
-      const errText = await geminiRes.text();
-      return new Response(
-        JSON.stringify({ error: `Gemini API Error (${geminiRes.status}): ${errText}` }),
-        { status: 502, headers: corsHeaders }
-      );
+        const geminiRes = await fetch(geminiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              temperature: 0.3,
+              responseMimeType: "application/json"
+            }
+          })
+        });
+
+        if (geminiRes.ok) {
+          const geminiData = await geminiRes.json();
+          const rawText = geminiData?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+          const parsed = JSON.parse(rawText);
+          return new Response(JSON.stringify(parsed), { status: 200, headers: corsHeaders });
+        }
+
+        lastErrorStatus = geminiRes.status;
+        lastErrorText = await geminiRes.text();
+
+        // Only retry on temporary overload/rate-limit/gateway errors (429, 500, 502, 503, 504)
+        if (![429, 500, 502, 503, 504].includes(geminiRes.status)) {
+          break;
+        }
+      }
     }
 
-    const geminiData = await geminiRes.json();
-    const rawText = geminiData?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-    const parsed = JSON.parse(rawText);
-
-    return new Response(JSON.stringify(parsed), { status: 200, headers: corsHeaders });
+    return new Response(
+      JSON.stringify({
+        error: `ระบบ AI มีผู้ใช้งานหนาแน่นชั่วคราว (${lastErrorStatus}) กรุณากดปุ่มตรวจอีกครั้งในอีกสักครู่ครับ — รายละเอียด: ${lastErrorText}`
+      }),
+      { status: 503, headers: corsHeaders }
+    );
   } catch (err) {
     return new Response(
       JSON.stringify({ error: `เกิดข้อผิดพลาดในการประมวลผล: ${err.message}` }),
