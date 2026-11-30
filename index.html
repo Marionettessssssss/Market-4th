@@ -315,6 +315,48 @@
     .nav-inner { flex-direction: column; align-items: stretch; }
     .chapter-tabs { justify-content: center; }
   }
+
+  .btn-ai {
+    background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.28);
+  }
+  .btn-ai:hover:not(:disabled) {
+    opacity: 0.92;
+    color: #ffffff;
+  }
+  .btn-ai:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+  .ai-feedback-box {
+    display: none;
+    margin-top: 0.85rem;
+    padding: 1rem 1.15rem;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border-left: 4px solid var(--primary);
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+  .ai-feedback-box.show {
+    display: block;
+  }
+  .ai-feedback-box.error {
+    background: var(--danger-soft);
+    border-left-color: var(--danger);
+  }
+  .ai-score-badge {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+  }
 </style>
 </head>
 <body>
@@ -1753,6 +1795,7 @@ let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
   typed: {},        // { c1q1: "user typed answer" }
   revealed: {},     // { c1q1: true }
   mastered: {},     // { c1q1: true }
+  aiGrades: {},     // { c1q1: { score, feedback, improved } }
   examMode: false,  // false = Practice (can reveal anytime), true = Exam Simulation (locks answer reveal until Submit Chapter)
   submitted: {},    // { ch1: true }
   theme: "light"
@@ -1944,8 +1987,14 @@ function renderQuiz(ch) {
         <div class="q-en">${item.q_en}</div>
         <textarea class="subj-textarea" placeholder="พิมพ์คำตอบวิเคราะห์ของคุณที่นี่ (ระบบบันทึกให้อัตโนมัติ)..." oninput="saveTypedAnswer('${item.id}', this.value)">${savedText}</textarea>
         <div class="q-actions">
-          ${revealBtnHtml}
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+            <button class="btn-sm btn-ai" id="ai-btn-${item.id}" onclick="gradeWithAI('${ch}', '${item.id}')">✨ ให้ AI ตรวจคำตอบ</button>
+            ${revealBtnHtml}
+          </div>
           <span style="font-size:0.78rem; color:var(--text-muted);" id="saved-hint-${item.id}">${savedText.trim() ? '💾 บันทึกคำตอบแล้ว' : ''}</span>
+        </div>
+        <div class="ai-feedback-box ${state.aiGrades[item.id] ? 'show' : ''}" id="ai-box-${item.id}">
+          ${state.aiGrades[item.id] ? formatAIFeedback(state.aiGrades[item.id]) : ''}
         </div>
         <div class="explanation ${isRevealed ? 'show' : ''}">
           ${item.ans_html}
@@ -1992,6 +2041,7 @@ function resetChapterQuiz(ch) {
     delete state.typed[q.id];
     delete state.revealed[q.id];
     delete state.mastered[q.id];
+    delete state.aiGrades[q.id];
   });
   delete state.submitted[ch];
   saveState();
@@ -2003,6 +2053,7 @@ function resetAllProgress() {
   state.typed = {};
   state.revealed = {};
   state.mastered = {};
+  state.aiGrades = {};
   state.submitted = {};
   saveState();
   ["ch1", "ch2", "ch3", "ch4", "ch5"].forEach(ch => renderQuiz(ch));
@@ -2047,6 +2098,70 @@ function updateScores() {
   const pct = Math.round((totalMastered / 50) * 100);
   document.getElementById("globalTypedPill").textContent = `✍️ พิมพ์ตอบแล้ว: ${totalTyped} / 50 ข้อ`;
   document.getElementById("globalCheckedPill").textContent = `✅ ตรวจเฉลย/เข้าใจแล้ว: ${totalMastered} / 50 ข้อ (${pct}%)`;
+}
+
+function formatAIFeedback(res) {
+  if (!res) return "";
+  if (res.error) {
+    return `<strong>⚠️ แจ้งเตือน:</strong> ${res.error}`;
+  }
+  return `
+    <div><span class="ai-score-badge">🤖 คะแนนประเมินจาก AI: ${res.score} / 10</span></div>
+    <p style="margin-bottom:0.45rem;"><strong>✅ จุดที่ตอบได้ดี:</strong> ${res.strengths}</p>
+    <p style="margin-bottom:0.45rem;"><strong>💡 จุดที่ควรเพิ่มเติม:</strong> ${res.improvements}</p>
+    <p style="margin-bottom:0; color:var(--text-muted); font-size:0.88rem;"><strong>📝 ตัวอย่างประโยคสรุปกระชับ:</strong> ${res.sampleTip}</p>
+  `;
+}
+
+async function gradeWithAI(ch, qId) {
+  const userAns = (state.typed[qId] || "").trim();
+  const box = document.getElementById(`ai-box-${qId}`);
+  const btn = document.getElementById(`ai-btn-${qId}`);
+
+  if (!userAns) {
+    box.className = "ai-feedback-box show error";
+    box.innerHTML = "<strong>⚠️ กรุณาพิมพ์คำตอบของคุณในช่องด้านบนก่อนกดให้ AI ตรวจครับ</strong>";
+    return;
+  }
+
+  const item = QUIZ_DATA[ch].find(q => q.id === qId);
+  if (!item) return;
+
+  btn.disabled = true;
+  btn.textContent = "⏳ AI กำลังตรวจ...";
+  box.className = "ai-feedback-box show";
+  box.innerHTML = "⏳ กำลังส่งคำตอบให้ Gemini AI วิเคราะห์และให้คะแนน...";
+
+  try {
+    const response = await fetch("/api/grade", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        questionTh: item.q_th,
+        questionEn: item.q_en,
+        referenceAnswer: item.ans_html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
+        studentAnswer: userAns
+      })
+    });
+
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data.error || "ไม่สามารถเชื่อมต่อระบบตรวจคำตอบได้");
+    }
+
+    state.aiGrades[qId] = data;
+    if (data.score >= 6) {
+      state.mastered[qId] = true;
+    }
+    saveState();
+    renderQuiz(ch);
+    updateScores();
+  } catch (err) {
+    box.className = "ai-feedback-box show error";
+    box.innerHTML = `<strong>⚠️ เกิดข้อผิดพลาด:</strong> ${err.message}<br><small style="color:var(--text-muted);">หมายเหตุ: ฟีเจอร์ AI ตรวจสดจะทำงานเมื่อนำโฟลเดอร์นี้ขึ้น Cloudflare Pages และตั้งค่า Secret ชื่อ <code>GEMINI_API_KEY</code> แล้วเท่านั้น</small>`;
+    btn.disabled = false;
+    btn.textContent = "✨ ให้ AI ตรวจคำตอบ";
+  }
 }
 </script>
 </body>
