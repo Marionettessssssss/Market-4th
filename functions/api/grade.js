@@ -12,7 +12,7 @@ export async function onRequestPost(context) {
     const apiKey = env.GEMINI_API_KEY;
     if (!apiKey) {
       return new Response(
-        JSON.stringify({ error: "ยังไม่ได้ตั้งค่า GEMINI_API_KEY ใน Cloudflare Pages (Settings > Variables and Secrets)" }),
+        JSON.stringify({ error: "ยังไม่ได้ตั้งค่า GEMINI_API_KEY ใน Cloudflare Pages" }),
         { status: 500, headers: corsHeaders }
       );
     }
@@ -27,71 +27,55 @@ export async function onRequestPost(context) {
       );
     }
 
-    const prompt = `คุณคืออาจารย์ผู้เชี่ยวชาญวิชา Marketing in the Disruptive Era กำลังตรวจคำตอบอัตนัยของนักศึกษาอย่างเป็นมิตรและสร้างสรรค์
-โจทย์ (TH): ${questionTh}
-โจทย์ (EN): ${questionEn}
-แนวคำตอบอ้างอิง: ${referenceAnswer}
-คำตอบของนักศึกษา: ${studentAnswer}
+    const prompt = `ตรวจคำตอบอัตนัยวิชา Marketing in the Disruptive Era แบบกระชับและตรงไปตรงมา
+โจทย์: ${questionTh} / ${questionEn}
+แนวคำตอบ: ${referenceAnswer}
+คำตอบนักศึกษา: ${studentAnswer}
 
-จงประเมินคำตอบของนักศึกษาเทียบกับแนวคำตอบอ้างอิง (นักศึกษาสามารถตอบเป็นภาษาไทย ภาษาอังกฤษ หรือผสมกันก็ได้ หากตอบได้ตรงประเด็นและมีเหตุผลแม้ไม่เหมือนเฉลยทุกคำ ให้คะแนนตามความเข้าใจจริง)
-ตอบกลับเป็น JSON เท่านั้น ตามโครงสร้างนี้:
-{
-  "score": <ตัวเลขจำนวนเต็ม 0 ถึง 10>,
-  "strengths": "<อธิบายจุดที่นักศึกษาตอบได้ดีและตรงประเด็นเป็นภาษาไทย กระชับ อ่านง่าย>",
-  "improvements": "<แนะนำประเด็นสำคัญที่ยังขาดหรือควรเสริมเพื่อให้ได้คะแนนเต็มเป็นภาษาไทย>",
-  "sampleTip": "<ตัวอย่างแนวทางการเขียนสรุปสั้นๆ ที่กระชับและได้ใจความ>"
-}`;
+ตอบเป็น JSON เท่านั้น:
+{"score":<0-10>,"strengths":"<จุดที่ตอบตรงประเด็น>","improvements":"<จุดที่ควรเสริม>","sampleTip":"<ประโยคสรุปสั้นๆ>"}`;
 
-    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`;
-    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-    let lastStatus = 503;
-    let lastErrorText = "";
-
-    // Retry up to 3 times on temporary 503/429 spikes using models/gemini-3.8-flash
-    for (let attempt = 0; attempt < 3; attempt++) {
-      if (attempt > 0) {
-        await sleep(900 * attempt);
-      }
-
-      const geminiRes = await fetch(geminiUrl, {
+    const callModel = async (model) => {
+      const url = `https://generativelanguage.googleapis.com/v1beta/${model}:generateContent?key=${apiKey}`;
+      const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],
           generationConfig: {
-            temperature: 0.3,
+            temperature: 0.2,
+            maxOutputTokens: 500,
             responseMimeType: "application/json"
           }
         })
       });
+      return res;
+    };
 
-      if (geminiRes.ok) {
-        const geminiData = await geminiRes.json();
-        const rawText = geminiData?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-        const parsed = JSON.parse(rawText);
-        return new Response(JSON.stringify(parsed), { status: 200, headers: corsHeaders });
-      }
+    // Single call to primary model (no retry loop)
+    let res = await callModel("models/gemini-3.8-flash");
 
-      lastStatus = geminiRes.status;
-      lastErrorText = await geminiRes.text();
-
-      if (![429, 500, 502, 503, 504].includes(geminiRes.status)) {
-        break;
-      }
+    // If primary model is overloaded (503) or unavailable (404), try gemini-2.5-flash-lite once
+    if (!res.ok && (res.status === 503 || res.status === 404)) {
+      res = await callModel("models/gemini-2.5-flash-lite");
     }
 
-    const friendlyMsg = lastStatus === 503
-      ? `โมเดล gemini-3.8-flash มีผู้ใช้งานหนาแน่นชั่วคราว (503) กรุณารอ 3-5 วินาทีแล้วกดปุ่มตรวจอีกครั้งครับ`
-      : `Gemini API Error (${lastStatus}): ${lastErrorText}`;
+    if (!res.ok) {
+      const errText = await res.text();
+      return new Response(
+        JSON.stringify({ error: `API (${res.status}): ${errText}` }),
+        { status: res.status, headers: corsHeaders }
+      );
+    }
 
-    return new Response(
-      JSON.stringify({ error: friendlyMsg }),
-      { status: lastStatus, headers: corsHeaders }
-    );
+    const data = await res.json();
+    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+    const parsed = JSON.parse(rawText);
+
+    return new Response(JSON.stringify(parsed), { status: 200, headers: corsHeaders });
   } catch (err) {
     return new Response(
-      JSON.stringify({ error: `เกิดข้อผิดพลาดในการประมวลผล: ${err.message}` }),
+      JSON.stringify({ error: err.message || "เกิดข้อผิดพลาด" }),
       { status: 500, headers: corsHeaders }
     );
   }
