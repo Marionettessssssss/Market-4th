@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing in the Disruptive Era — Bilingual Study Guide (EN-TH)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #e2e8f0;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-soft: #eef2ff;
+    --accent: #0ea5e9;
+    --success: #10b981;
+    --success-soft: #ecfdf5;
+    --danger: #ef4444;
+    --danger-soft: #fef2f2;
+    --warning: #f59e0b;
+    --warning-soft: #fffbeb;
+    --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+    --radius: 16px;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #1e293b;
+    --surface-2: #0f172a;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --primary: #6366f1;
+    --primary-hover: #818cf8;
+    --primary-soft: rgba(99, 102, 241, 0.15);
+    --accent: #38bdf8;
+    --success: #34d399;
+    --success-soft: rgba(16, 185, 129, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(239, 68, 68, 0.15);
+    --warning: #fbbf24;
+    --warning-soft: rgba(245, 158, 11, 0.15);
+    --shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    transition: background 0.25s, color 0.25s;
+  }
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    width: 0%; z-index: 1001; transition: width 0.1s;
+  }
+  /* Sticky Floating Header */
+  header.sticky-nav {
+    position: sticky; top: 0; z-index: 1000;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1.25rem;
+    transition: background 0.25s;
+  }
+  [data-theme="dark"] header.sticky-nav {
+    background: rgba(30, 41, 59, 0.85);
+  }
+  .nav-inner {
+    max-width: 1180px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 0.6rem; font-weight: 800; font-size: 1.05rem; color: var(--primary);
+  }
+  .brand span.badge {
+    background: var(--primary-soft); color: var(--primary); padding: 2px 8px; border-radius: 999px; font-size: 0.75rem;
+  }
+  .chapter-tabs {
+    display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center;
+  }
+  .tab-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+    padding: 0.42rem 0.85rem; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; font-family: inherit;
+  }
+  .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary); color: #fff; border-color: var(--primary);
+    box-shadow: 0 2px 10px rgba(79, 70, 229, 0.3);
+  }
+  .nav-actions { display: flex; align-items: center; gap: 0.5rem; }
+  .icon-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    padding: 0.42rem 0.75rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; font-family: inherit;
+  }
+  .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+  /* Container & Hero */
+  .container { max-width: 1080px; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+  .hero {
+    background: linear-gradient(135deg, #4f46e5 0%, #0284c7 100%);
+    color: #fff; border-radius: var(--radius); padding: 2rem; margin-bottom: 2rem;
+    box-shadow: var(--shadow); position: relative; overflow: hidden;
+  }
+  .hero h1 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; margin-bottom: 0.4rem; }
+  .hero p { opacity: 0.93; font-size: 0.98rem; max-width: 760px; }
+  .stats-row {
+    display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.25rem; align-items: center;
+  }
+  .stat-pill {
+    background: rgba(255,255,255,0.16); backdrop-filter: blur(6px);
+    padding: 0.45rem 0.95rem; border-radius: 12px; font-size: 0.85rem; font-weight: 600;
+  }
+
+  /* Chapter Cards */
+  .chapter-section { display: none; animation: fadeIn 0.3s ease; }
+  .chapter-section.visible { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 1.75rem; margin-bottom: 1.75rem; box-shadow: var(--shadow);
+  }
+  .ch-header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem;
+    border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.25rem;
+  }
+  .ch-tag {
+    display: inline-block; background: var(--primary-soft); color: var(--primary);
+    font-weight: 700; font-size: 0.78rem; padding: 0.25rem 0.75rem; border-radius: 999px; margin-bottom: 0.4rem;
+  }
+  .ch-title { font-size: 1.45rem; font-weight: 800; }
+  .ch-sub { color: var(--text-muted); font-size: 0.95rem; }
+
+  h3.sec-title {
+    font-size: 1.12rem; font-weight: 700; margin: 1.6rem 0 0.85rem; color: var(--primary);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+
+  /* Bilingual Topic Blocks */
+  .topic-block {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+    background: var(--surface);
+  }
+  .topic-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .topic-title span.en {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .bilingual-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 768px) {
+    .bilingual-grid { grid-template-columns: 1fr; }
+  }
+  .lang-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.15rem;
+    font-size: 0.94rem;
+  }
+  .lang-box.en-box {
+    background: var(--primary-soft);
+    border-color: rgba(79, 70, 229, 0.22);
+  }
+  .lang-label {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--primary);
+    margin-bottom: 0.45rem;
+  }
+  .lang-box ul, .lang-box ol {
+    padding-left: 1.25rem;
+    margin-top: 0.4rem;
+  }
+  .lang-box li {
+    margin-bottom: 0.4rem;
+  }
+  .analogy-box {
+    margin-top: 1rem;
+    background: var(--warning-soft);
+    border-left: 4px solid var(--warning);
+    padding: 0.95rem 1.15rem;
+    border-radius: 0 12px 12px 0;
+    font-size: 0.93rem;
+  }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 0.75rem 0; border-radius: 12px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th {
+    background: var(--surface-2); text-align: left; padding: 0.75rem 1rem;
+    font-weight: 700; border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .term-tag {
+    display: inline-block; font-size: 0.72rem; font-weight: 700;
+    padding: 2px 8px; border-radius: 999px;
+    background: var(--primary-soft); color: var(--primary); margin-top: 4px;
+  }
+
+  /* Subjective Exercise Section */
+  .quiz-header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;
+    background: var(--surface-2); padding: 1rem 1.25rem; border-radius: 12px; margin-bottom: 1.25rem;
+    border: 1px solid var(--border);
+  }
+  .quiz-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .btn-sm {
+    padding: 0.42rem 0.85rem; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 0.82rem; font-weight: 600;
+    cursor: pointer; font-family: inherit; transition: 0.2s;
+  }
+  .btn-sm:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-primary {
+    background: var(--primary); color: #fff; border-color: var(--primary);
+  }
+  .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+
+  .q-item {
+    border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; margin-bottom: 1.15rem;
+    background: var(--surface); transition: border-color 0.2s;
+  }
+  .q-item.hidden-filter { display: none; }
+  .q-item.completed { border-left: 4px solid var(--success); }
+  .q-meta {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;
+    margin-bottom: 0.65rem;
+  }
+  .q-badge {
+    display: inline-block; font-size: 0.75rem; font-weight: 700;
+    padding: 0.22rem 0.7rem; border-radius: 999px;
+  }
+  .q-basic { background: var(--primary-soft); color: var(--primary); }
+  .q-applied { background: var(--warning-soft); color: var(--warning); border: 1px solid rgba(245, 158, 11, 0.3); }
+
+  .q-title { font-weight: 700; margin-bottom: 0.35rem; font-size: 1rem; }
+  .q-en { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.85rem; }
+
+  .subj-textarea {
+    width: 100%; min-height: 95px; padding: 0.8rem 0.95rem; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    font-family: inherit; font-size: 0.94rem; line-height: 1.6; resize: vertical;
+    margin-bottom: 0.75rem; transition: border-color 0.2s, background 0.2s;
+  }
+  .subj-textarea:focus {
+    outline: none; border-color: var(--primary); background: var(--surface);
+  }
+
+  .q-actions {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between;
+  }
+
+  .explanation {
+    display: none; margin-top: 0.85rem; padding: 0.95rem 1.1rem; border-radius: 12px;
+    background: var(--success-soft); border-left: 4px solid var(--success); font-size: 0.92rem;
+  }
+  .explanation.show { display: block; }
+  .explanation p { margin-bottom: 0.5rem; }
+  .explanation .en-ans { color: var(--text-muted); font-size: 0.89rem; margin-bottom: 0; }
+
+  /* Vocab Flashcard View */
+  .vocab-toolbar {
+    display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem;
+  }
+  .search-input {
+    flex: 1; min-width: 220px; padding: 0.6rem 1rem; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit;
+  }
+  .vocab-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem;
+  }
+  .vocab-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.15rem; box-shadow: var(--shadow); cursor: pointer; transition: transform 0.15s;
+  }
+  .vocab-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+  .vocab-card.masked .v-meaning, .vocab-card.masked .v-def { filter: blur(6px); user-select: none; }
+  .vocab-card.revealed .v-meaning, .vocab-card.revealed .v-def { filter: none; }
+
+  @media (max-width: 640px) {
+    .nav-inner { flex-direction: column; align-items: stretch; }
+    .chapter-tabs { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<header class="sticky-nav">
+  <div class="nav-inner">
+    <div class="brand">
+      📘 Marketing Disruptive Era <span class="badge">EN-TH</span>
+    </div>
+    <div class="chapter-tabs" id="chapterTabs">
+      <button class="tab-btn active" data-target="all">ทั้งหมด (5 บท)</button>
+      <button class="tab-btn" data-target="ch1">บทที่ 1: Product</button>
+      <button class="tab-btn" data-target="ch2">บทที่ 2: Place</button>
+      <button class="tab-btn" data-target="ch3">บทที่ 3: Pricing</button>
+      <button class="tab-btn" data-target="ch4">บทที่ 4: Communication</button>
+      <button class="tab-btn" data-target="ch5">บทที่ 5: Digital &amp; Future</button>
+      <button class="tab-btn" data-target="vocab">🗂️ คลังศัพท์</button>
+    </div>
+    <div class="nav-actions">
+      <span class="icon-btn" id="timerDisplay" title="จับเวลาอ่านและฝึกทำโจทย์">⏱️ 00:00</span>
+      <button class="icon-btn" id="modeToggleBtn" title="สลับโหมดฝึกทำ / จำลองสอบ">🎯 โหมดฝึกทำ</button>
+      <button class="icon-btn" id="themeToggleBtn" title="เปลี่ยนธีมสี">🌓</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="hero">
+    <h1>Marketing in the Disruptive Era — Bilingual Study Guide</h1>
+    <p>สรุปเนื้อหาฉบับเข้าใจง่ายสำหรับผู้เริ่มต้น (2 ภาษา EN–TH) ครบทั้ง 5 บท พร้อมตารางศัพท์น่าจำ/ศัพท์ยากท้ายทุกบท คลังศัพท์โหมด Flashcards และแบบฝึกหัดอัตนัยประยุกต์บทละ 10 ข้อ (รวม 50 ข้อ)</p>
+    <div class="stats-row">
+      <div class="stat-pill" id="globalTypedPill">✍️ พิมพ์ตอบแล้ว: 0 / 50 ข้อ</div>
+      <div class="stat-pill" id="globalCheckedPill">✅ ตรวจเฉลย/เข้าใจแล้ว: 0 / 50 ข้อ (0%)</div>
+      <button class="stat-pill" style="cursor:pointer; border:1px solid rgba(255,255,255,0.4); color:#fff;" onclick="resetAllProgress()">🔄 รีเซ็ตข้อมูลทั้งหมด</button>
+    </div>
+  </div>
+
+
+  <!-- ==================== CHAPTER 1 ==================== -->
+  <section id="ch1" class="chapter-section visible">
+    <div class="card">
+      <div class="ch-header">
+        <div>
+          <span class="ch-tag">CHAPTER 1</span>
+          <h2 class="ch-title">Product Strategy in the Disruptive Era (กลยุทธ์ผลิตภัณฑ์ในยุคแห่งการพลิกผัน)</h2>
+          <p class="ch-sub">From mass products to meaningful experiences, communities, and AI-ready value</p>
+        </div>
+        <button class="btn-sm btn-primary" onclick="scrollToQuiz('quiz-ch1')">📝 ไปทำแบบฝึกหัดบทที่ 1 (15 ข้อ) ↓</button>
+      </div>
+
+      <div class="topic-block">
+      <div class="topic-title">
+        <span>1. วิวัฒนาการของแนวคิดการสร้างผลิตภัณฑ์</span>
+        <span class="en">Evolution of Product Logic</span>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-box">
+          <span class="lang-label">ภาษาไทย (คำอธิบายเข้าใจง่าย)</span>
+          ในอดีตบริษัทเป็นคนกำหนดทุกอย่าง แต่ปัจจุบันคุณค่าของสินค้าเกิดจากการใช้งานจริง การบอกต่อ และความเชื่อใจ แบ่งเป็น 3 ยุค:
+          <ul>
+            <li><strong>ยุคโรงงาน (Factory Logic):</strong> ผลิตสินค้าแบบเดียวจำนวนมากเพื่อขายให้คนหมู่มาก</li>
+            <li><strong>ยุคลูกค้า (Customer Logic):</strong> ออกแบบสินค้าตามความต้องการของลูกค้าเป็นหลัก</li>
+            <li><strong>ยุคระบบนิเวศ (Ecosystem Logic):</strong> สร้างคุณค่าร่วมกันระหว่าง ผู้ใช้ พันธมิตรทางธุรกิจ และ AI</li>
+          </ul>
+        </div>
+        <div class="lang-box en-box">
+          <span class="lang-label">English (Core Concepts)</span>
+          The market is no longer controlled by companies alone. Product value is now created through use, feedback, sharing, and trust across 3 shifts:
+          <ul>
+            <li><strong>Factory Logic:</strong> Make one standardized product for many people.</li>
+            <li><strong>Customer Logic:</strong> Design around specific customer needs.</li>
+            <li><strong>Ecosystem Logic:</strong> Co-build value with users, partners, and AI.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-block">
+      <div class="topic-title">
+        <span>2. นิยามใหม่ของ "ผลิตภัณฑ์" และจุดเริ่มต้นการออกแบบ</span>
+        <span class="en">What is a Product Now & Starting with Friction</span>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-box">
+          <span class="lang-label">ภาษาไทย</span>
+          สินค้าไม่ใช่แค่สิ่งของที่จับต้องได้ แต่ประกอบด้วย 4 มิติ: <strong>ประโยชน์หลัก (Core benefit)</strong> แก้ปัญหาอะไร, <strong>ประสบการณ์ (Experience)</strong> ใช้งานแล้วรู้สึกอย่างไร, <strong>ความหมาย (Meaning)</strong> สะท้อนตัวตนผู้ใช้อย่างไร, และ <strong>ระบบ (System)</strong> บริการและข้อมูลที่ช่วยให้ใช้งานได้ดีขึ้น<br><br>
+          <strong>คำถามตั้งต้นใหม่:</strong> เปลี่ยนจาก <em>"เราทำอะไรได้บ้าง?"</em> เป็น <em>"เราช่วยขจัดปัญหา/ความยุ่งยาก (Friction) อะไรให้ลูกค้าได้บ้าง?"</em> ด้วยการสังเกตพฤติกรรมจริง ทำตัวทดลอง (Prototype) อย่างรวดเร็ว และปรับปรุงตามฟีดแบ็ก
+        </div>
+        <div class="lang-box en-box">
+          <span class="lang-label">English</span>
+          A product goes beyond physical features and consists of 4 dimensions: <strong>Core benefit</strong> (problem solved), <strong>Experience</strong> (how it feels), <strong>Meaning</strong> (what it says about the user), and <strong>System</strong> (supporting data & service).<br><br>
+          <strong>The New Question:</strong> Shift from <em>"What can we make?"</em> to <em>"What friction/problem can we remove?"</em> Observe real behavior, find unspoken pain points, build fast small tests, and iterate from feedback.
+        </div>
+      </div>
+      <div class="analogy-box">
+        <strong>💡 ตัวอย่างให้เห็นภาพ (Case Study: SOURI Fat-a-ron):</strong> มาการองแบบเดิมมักหวานเกินไป ไส้บาง และดูเป็นขนมทางการสำหรับโอกาสพิเศษ แบรนด์ SOURI จึงขจัดความยุ่งยาก (Friction) นี้ด้วยการทำไส้ครีมหนาขึ้น ลดความหวาน ทำรสชาติสนุกๆ และออกขนาด "OK Size" ที่เล็กลงเพื่อให้ลูกค้าซื้อชิมหลายรสได้ง่ายขึ้นในชีวิตประจำวัน
+      </div>
+    </div>
+
+    <div class="topic-block">
+      <div class="topic-title">
+        <span>3. พลังของการมีส่วนร่วม ชุมชน และประสาทสัมผัสทั้ง 5</span>
+        <span class="en">Participation (1-9-90), Co-creation, Community & Sensory Design</span>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-box">
+          <span class="lang-label">ภาษาไทย</span>
+          <ul>
+            <li><strong>กฎการมีส่วนร่วม 1-9-90:</strong> 1% เป็นผู้นำสร้างคอนเทนต์, 9% มีส่วนร่วม (กดไลก์ แชร์ รีวิว), และ 90% เป็นผู้สังเกตการณ์เงียบๆ สินค้าต้องออกแบบให้ถูกใจทั้งคนพูดและคนแอบดู</li>
+            <li><strong>การร่วมสร้าง (Co-creation):</strong> ดึงลูกค้ามาเป็นคู่คิด (ฟัง -> สร้าง -> ทดลอง -> ปรับปรุง -> เปิดตัวพร้อมหลักฐาน)</li>
+            <li><strong>ชุมชน (Community):</strong> สร้างพื้นที่ให้คนที่มีความชอบเหมือนกันมาเจอกัน ช่วยลดค่าโฆษณาและเปลี่ยนลูกค้าเป็นกระบอกเสียง</li>
+            <li><strong>การออกแบบเพื่อประสาทสัมผัสทั้ง 5 (Sensory):</strong> รูป (สี/แพ็กเกจ), สัมผัส (พื้นผิว/น้ำหนัก), เสียง (เสียงคลิก/กรุบกรอบ), กลิ่น (ความสดชื่น), และรสชาติ</li>
+          </ul>
+        </div>
+        <div class="lang-box en-box">
+          <span class="lang-label">English</span>
+          <ul>
+            <li><strong>1-9-90 Participation Rule:</strong> 1% Lead (create content), 9% Engage (share, comment, review), 90% Observe quietly. Design for both active voices and silent observers.</li>
+            <li><strong>Co-creation:</strong> Treat customers as learning partners (Listen -> Build -> Test -> Improve -> Launch with proof).</li>
+            <li><strong>Community:</strong> Builds trust, turns users into advocates, creates rituals, and reduces paid ad dependence.</li>
+            <li><strong>Sensory Design:</strong> Look, Touch, Sound, Smell, and Taste create strong product memory.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-block">
+      <div class="topic-title">
+        <span>4. การทำงานร่วมกับ AI และความเชื่อใจแบบเรียลไทม์</span>
+        <span class="en">AI & Product Sense, Real-Time Trust & Brand Collaboration</span>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-box">
+          <span class="lang-label">ภาษาไทย</span>
+          <ul>
+            <li><strong>AI vs สัญชาตญาณนักพัฒนา (Product Sense):</strong> AI ช่วยคิดไอเดียและทำต้นแบบได้เร็วขึ้น แต่แทนที่ความเข้าใจมนุษย์ (Empathy) และการตัดสินใจเลือกสิ่งที่สำคัญไม่ได้ นอกจากนี้ข้อมูลสินค้าต้องเป็นระเบียบพร้อมให้ AI อ่านได้ (AI-ready info)</li>
+            <li><strong>ความเชื่อใจแบบเรียลไทม์:</strong> ยุคนี้คำโฆษณาเกินจริงถูกจับได้ทันที กลยุทธ์คือ <em>"พูดให้น้อย พิสูจน์ให้มาก (Say less, prove more)"</em> ผ่านรีวิวและการซื้อซ้ำ</li>
+            <li><strong>การร่วมมือระหว่างแบรนด์ (Brand Collaboration):</strong> ไม่ใช่แค่เอา 2 โลโก้มาแปะคู่กัน แต่ต้องเป็นการจับคู่ที่ช่วยอุดช่องว่าง (Gap) และแก้ปัญหาให้กลุ่มเป้าหมายร่วมกันได้จริง</li>
+          </ul>
+        </div>
+        <div class="lang-box en-box">
+          <span class="lang-label">English</span>
+          <ul>
+            <li><strong>AI & Product Sense:</strong> AI speeds up ideation and prototyping, but cannot replace human empathy and judgment. Product data must also be structured and verifiable (AI-ready info).</li>
+            <li><strong>Real-Time Trust:</strong> Weak claims are exposed instantly. Strategy: <em>"Say less, prove more"</em> via reviews, repeat use, and social proof.</li>
+            <li><strong>Brand Collaboration:</strong> Must solve a real market gap by combining different strengths for a shared audience problem—not just adding two logos together.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+      <h3 class="sec-title">📚 Chapter 1 Key Vocabulary (คำศัพท์น่าจำ / ศัพท์ยาก / ใช้บ่อยท้ายบทที่ 1)</h3>
+      <div class="table-wrap" id="vocab-table-ch1"></div>
+
+      <!-- Subjective Exercise Section -->
+      <div id="quiz-ch1" style="margin-top:2.25rem;">
+        <div class="quiz-header">
+          <div>
+            <strong>✍️ แบบฝึกหัดอัตนัยบทที่ 1: Product Strategy in the Disruptive Era (10 ข้อ)</strong>
+            <div style="font-size:0.85rem; color:var(--text-muted);" id="score-ch1">ทำเสร็จ/ตรวจแล้ว: 0 / 10 ข้อ</div>
+          </div>
+          <div class="quiz-controls">
+            <button class="btn-sm" onclick="shuffleChapterQuiz('ch1')">🔀 สลับข้อ</button>
+            <button class="btn-sm" onclick="toggleAppliedOnly('ch1', this)">🔥 เฉพาะโจทย์ประยุกต์</button>
+            <button class="btn-sm btn-primary" onclick="revealAllChapterAnswers('ch1')">👁️ เฉลยทั้งหมดในบทนี้</button>
+            <button class="btn-sm" onclick="resetChapterQuiz('ch1')">🔄 รีเซ็ตบทนี้</button>
+          </div>
+        </div>
+        <div id="questions-ch1"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 2 ==================== -->
+  <section id="ch2" class="chapter-section visible">
+    <div class="card">
+      <div class="ch-header">
+        <div>
+          <span class="ch-tag">CHAPTER 2</span>
+          <h2 class="ch-title">Marketing Channel & Supply Chain in Disruption (ช่องทางการตลาดและห่วงโซ่อุปทาน)</h2>
+          <p class="ch-sub">D2C disruption, Globalization, Digital Experience Chain, and Omnichannel</p>
+        </div>
+        <button class="btn-sm btn-primary" onclick="scrollToQuiz('quiz-ch2')">📝 ไปทำแบบฝึกหัดบทที่ 2 (15 ข้อ) ↓</button>
+      </div>
+
+      <div class="topic-block">
+      <div class="topic-title">
+        <span>1. ช่องทางการตลาดคืออะไร และถูก Disrupt อย่างไร?</span>
+        <span class="en">Marketing Channels & Disruption (D2C)</span>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-box">
+          <span class="lang-label">ภาษาไทย</span>
+          <strong>ช่องทางการตลาด (Marketing Channel)</strong> เปรียบเสมือน "สะพาน" ที่เชื่อมผู้ผลิตไปสู่ผู้บริโภค (ผู้ผลิต -> ผู้ค้าส่ง -> ผู้ค้าปลีก -> ลูกค้า)<br><br>
+          <strong>การพลิกผัน (Disruption):</strong> เทคโนโลยีและพฤติกรรมที่เปลี่ยนไปหลัง COVID-19 ทำให้เกิดโมเดล <strong>D2C (Direct-to-Customer)</strong> คือแบรนด์ขายตรงถึงลูกค้าผ่านออนไลน์โดยไม่ต้องผ่านพ่อค้าคนกลาง (Intermediaries) ทำให้เข้าใจลูกค้ามากขึ้นและได้กำไรมากขึ้น
+        </div>
+        <div class="lang-box en-box">
+          <span class="lang-label">English</span>
+          <strong>Marketing Channels</strong> act like a bridge linking producers to customers (Producer -> Wholesaler -> Retailer -> Customer).<br><br>
+          <strong>Channel Disruption:</strong> Driven by tech, globalization, and COVID-19, companies rapidly expanded digital channels and <strong>Direct-to-Customer (D2C)</strong> strategies, bypassing traditional middlemen to connect directly with consumers.
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-block">
+      <div class="topic-title">
+        <span>2. โลกาภิวัตน์และการเปลี่ยนแปลงของห่วงโซ่อุปทาน</span>
+        <span class="en">Globalization of Markets & Production</span>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-box">
+          <span class="lang-label">ภาษาไทย</span>
+          โลกาภิวัตน์ (Globalization) ทำให้เศรษฐกิจทั่วโลกเชื่อมโยงกัน แบ่งเป็น 2 ด้าน:
+          <ul>
+            <li><strong>โลกาภิวัตน์ด้านตลาด (Globalization of Markets):</strong> รสนิยมคนทั่วโลกเริ่มคล้ายกัน (Global Norm) ทำให้แบรนด์ขายของแบบเดียวกันได้ทั่วโลก (ได้เปรียบด้าน Economies of Scale) แต่ปัจจุบันก็ต้องปรับให้เข้ากับท้องถิ่นด้วย (Personalization)</li>
+            <li><strong>โลกาภิวัตน์ด้านการผลิต (Globalization of Production):</strong> การย้ายฐานการผลิตหรือจัดหาวัตถุดิบจากประเทศต่างๆ ทั่วโลกเพื่อหาต้นทุนที่ถูกกว่าหรือคุณภาพที่ดีกว่า</li>
+            <li><strong>ปัจจัยขับเคลื่อน:</strong> การลดกำแพงภาษี/การค้า (เช่น WTO, FTA) และความก้าวหน้าทางเทคโนโลยี (การผลิต Industry 4.0, การสื่อสาร, และระบบขนส่งที่เร็วและถูกลง)</li>
+          </ul>
+        </div>
+        <div class="lang-box en-box">
+          <span class="lang-label">English</span>
+          Globalization creates an integrated and interdependent world economy:
+          <ul>
+            <li><strong>Globalization of Markets:</strong> Merging national markets into one huge global marketplace with similar tastes (Global Norm), balanced with local personalization.</li>
+            <li><strong>Globalization of Production:</strong> Sourcing goods and services globally to take advantage of national differences in cost and quality of production factors.</li>
+            <li><strong>Drivers:</strong> Declining trade/investment barriers (WTO, FTAs) and technological breakthroughs (Industry 4.0, IT, communication, and faster/cheaper transportation).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-block">
+      <div class="topic-title">
+        <span>3. จาก Value Chain แบบเดิม สู่ Experience Chain ยุคดิจิทัล</span>
+        <span class="en">Shift from Value Chain to Digital Experience Chain</span>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-box">
+          <span class="lang-label">ภาษาไทย</span>
+          <ul>
+            <li><strong>ห่วงโซ่คุณค่าแบบเดิม (Traditional Value Chain):</strong> เน้นการเคลื่อนย้ายสินค้าจากโรงงานไปสู่มือผู้บริโภคอย่างมีประสิทธิภาพ</li>
+            <li><strong>ห่วงโซ่ประสบการณ์ (Experience Chain):</strong> เอา "ลูกค้าเป็นศูนย์กลาง" ทุกจุดสัมผัสตั้งแต่ก่อนซื้อ ระหว่างซื้อ จนถึงบริการหลังการขายต้องสร้างคุณค่าและความประทับใจ</li>
+            <li><strong>เทคโนโลยีเบื้องหลัง:</strong> ใช้ <strong>ERP</strong> และ <strong>Supply Chain Control Tower</strong> เชื่อมข้อมูลทุกฝ่ายแบบเรียลไทม์, ใช้หุ่นยนต์คลังสินค้า (เช่น Ocado), และใช้ <strong>Blockchain</strong> (เช่น IBM Food Trust) เพื่อให้ลูกค้าตรวจสอบที่มาของอาหารสดได้อย่างโปร่งใส</li>
+          </ul>
+        </div>
+        <div class="lang-box en-box">
+          <span class="lang-label">English</span>
+          <ul>
+            <li><strong>Traditional Value Chain:</strong> Focuses on moving physical products from production to consumption.</li>
+            <li><strong>Experience Chain:</strong> Places the customer at the center, ensuring every interaction from initial contact to after-sales service delivers value.</li>
+            <li><strong>Enabling Tech:</strong> ERP, Supply Chain Control Towers, warehouse robotics (e.g., Ocado), and <strong>Blockchain</strong> (e.g., IBM Food Trust) provide real-time visibility, transparency, and trust.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-block">
+      <div class="topic-title">
+        <span>4. ออนไลน์ vs ออฟไลน์ และเทรนด์ช่องทางการตลาดยุคใหม่</span>
+        <span class="en">Online vs. Offline, Omnichannel & Channel Trends</span>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-box">
+          <span class="lang-label">ภาษาไทย</span>
+          <ul>
+            <li><strong>Multichannel vs Omnichannel:</strong> Multichannel คือมีหลายช่องทางแต่แยกกันทำงาน ส่วน <strong>Omnichannel</strong> คือการเชื่อมทุกช่องทาง (หน้าร้าน เว็บ แอปฯ โซเชียล) ให้ไร้รอยต่อ ลูกค้าสลับไปมาได้ตลอดเวลา</li>
+            <li><strong>ข้อดีของ Offline vs Online:</strong> หน้าร้านจริง (Brick-and-mortar) ให้สัมผัสจริงและสร้างความเชื่อใจ ส่วนออนไลน์ให้ความสะดวกและตัวเลือกมหาศาล</li>
+            <li><strong>ข้อควรระวังในการขายบนแพลตฟอร์ม:</strong> ระวังลูกค้าเข้ามาแค่เดินดู (Window shopping) แต่ไม่ซื้อ, กฎระเบียบสินค้าต้องห้าม/ความปลอดภัย และ "อำนาจต่อรอง (Bargaining Power)" ของแพลตฟอร์มที่อาจขึ้นค่าธรรมเนียม</li>
+            <li><strong>เทรนด์ใหม่:</strong> ใช้ AI คาดการณ์พฤติกรรมและจัดการสต็อก รวมถึงใช้ <strong>Gamification</strong> (ใส่ลูกเล่นเกม เช่น เก็บเหรียญ เช็กอิน) เพื่อดึงดูดให้ลูกค้ากลับมาซื้อซ้ำ</li>
+          </ul>
+        </div>
+        <div class="lang-box en-box">
+          <span class="lang-label">English</span>
+          <ul>
+            <li><strong>Multichannel vs. Omnichannel:</strong> Multichannel uses separate, independent channels, whereas <strong>Omnichannel</strong> integrates all touchpoints for a seamless experience.</li>
+            <li><strong>Offline vs. Online:</strong> Brick-and-mortar stores offer tangible, personal interactions; online offers convenience and wide assortment.</li>
+            <li><strong>Platform Concerns:</strong> Beware of online "window shopping," safety/licensing regulations, and platform <strong>bargaining power</strong>.</li>
+            <li><strong>Trends:</strong> AI optimizes distribution and predicts behavior, while <strong>Gamification</strong> incentivizes customer engagement through fun rewards.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+      <h3 class="sec-title">📚 Chapter 2 Key Vocabulary (คำศัพท์น่าจำ / ศัพท์ยาก / ใช้บ่อยท้ายบทที่ 2)</h3>
+      <div class="table-wrap" id="vocab-table-ch2"></div>
+
+      <!-- Subjective Exercise Section -->
+      <div id="quiz-ch2" style="margin-top:2.25rem;">
+        <div class="quiz-header">
+          <div>
+            <strong>✍️ แบบฝึกหัดอัตนัยบทที่ 2: Marketing Channel & Supply Chain in Disruption (10 ข้อ)</strong>
+            <div style="font-size:0.85rem; color:var(--text-muted);" id="score-ch2">ทำเสร็จ/ตรวจแล้ว: 0 / 10 ข้อ</div>
+          </div>
+          <div class="quiz-controls">
+            <button class="btn-sm" onclick="shuffleChapterQuiz('ch2')">🔀 สลับข้อ</button>
+            <button class="btn-sm" onclick="toggleAppliedOnly('ch2', this)">🔥 เฉพาะโจทย์ประยุกต์</button>
+            <button class="btn-sm btn-primary" onclick="revealAllChapterAnswers('ch2')">👁️ เฉลยทั้งหมดในบทนี้</button>
+            <button class="btn-sm" onclick="resetChapterQuiz('ch2')">🔄 รีเซ็ตบทนี้</button>
+          </div>
+        </div>
+        <div id="questions-ch2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 3 ==================== -->
+  <section id="ch3" class="chapter-section visible">
+    <div class="card">
+      <div class="ch-header">
+        <div>
+          <span class="ch-tag">CHAPTER 3</span>
+          <h2 class="ch-title">Pricing Strategies for Disruption (กลยุทธ์การตั้งราคาในยุคแห่งการพลิกผัน)</h2>
+          <p class="ch-sub">Price Floor & Ceiling, Freemium, Dynamic, Penetration, Value-based & Participative Pricing</p>
+        </div>
+        <button class="btn-sm btn-primary" onclick="scrollToQuiz('quiz-ch3')">📝 ไปทำแบบฝึกหัดบทที่ 3 (15 ข้อ) ↓</button>
+      </div>
+
+      <div class="topic-block">
+      <div class="topic-title">
+        <span>1. พื้นฐานการตั้งราคา 3 รูปแบบ (เพดานและพื้นราคา)</span>
+        <span class="en">3 Fundamental Pricing Approaches (Floor & Ceiling)</span>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-box">
+          <span class="lang-label">ภาษาไทย</span>
+          ก่อนจะตั้งราคาแบบพลิกผัน ต้องเข้าใจฐานราคา 3 แบบ:
+          <ul>
+            <li><strong>ตั้งราคาตามต้นทุน (Cost-based Pricing):</strong> คำนวณจากต้นทุนบวกกำไรที่ต้องการ จุดนี้คือ <strong>"พื้นราคา (Price Floor)"</strong> หากขายต่ำกว่านี้จะขาดทุน</li>
+            <li><strong>ตั้งราคาตามคู่แข่ง (Competition-based Pricing):</strong> อิงตามราคาตลาดและคู่แข่ง ใช้เมื่อสินค้าไม่แตกต่างกันมาก</li>
+            <li><strong>ตั้งราคาตามคุณค่าที่ลูกค้ารับรู้ (Value-based Pricing):</strong> ตั้งตามความคุ้มค่าในใจลูกค้า จุดนี้คือ <strong>"เพดานราคา (Price Ceiling)"</strong> หากตั้งสูงกว่านี้ลูกค้าจะไม่ซื้อ</li>
+          </ul>
+        </div>
+        <div class="lang-box en-box">
+          <span class="lang-label">English</span>
+          Three core pricing foundations:
+          <ul>
+            <li><strong>Cost-based Pricing:</strong> Based on production costs, break-even, and desired profit. Acts as the <strong>Price Floor</strong> (no profit below this).</li>
+            <li><strong>Competition-based Pricing:</strong> Based on competitors' prices and demand when products are similar.</li>
+            <li><strong>Value-based Pricing:</strong> Based on customer perceived value. Acts as the <strong>Price Ceiling</strong> (no demand above this).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-block">
+      <div class="topic-title">
+        <span>2. การตั้งราคาแบบพลิกผัน (Disruptive Pricing) คืออะไร?</span>
+        <span class="en">What is Disruptive Pricing & Its Characteristics?</span>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-box">
+          <span class="lang-label">ภาษาไทย</span>
+          <strong>Disruptive Pricing</strong> คือนวัตกรรมการตั้งราคาที่เข้ามาเปลี่ยนกติกาตลาด ท้าทายเจ้าตลาดเดิม และสร้างข้อเสนอคุณค่าใหม่ๆ ให้ลูกค้า<br><br>
+          <strong>ลักษณะสำคัญ:</strong> เจาะตลาดกลุ่มที่ยังเข้าไม่ถึงบริการเดิม (Underserved markets), ตั้งราคาเริ่มต้นต่ำ, เสนอคุณค่าที่แปลกใหม่ และเปลี่ยนวิธีที่ผู้บริโภคจ่ายเงิน (เช่น จากซื้อขาดเป็นเช่าใช้)<br><br>
+          <strong>ตัวอย่างคลาสสิก:</strong> <strong>Spotify</strong> (ให้ฟังเพลงฟรีแบบมีโฆษณา พลิกวงการขายแผ่นซีดี/ดาวน์โหลด) และ <strong>Airbnb</strong> (ให้เช่าห้องพักในบ้านคนท้องถิ่นในราคาถูกกว่าโรงแรมพร้อมประสบการณ์แบบคนพื้นที่)
+        </div>
+        <div class="lang-box en-box">
+          <span class="lang-label">English</span>
+          <strong>Disruptive Pricing</strong> refers to innovative pricing strategies designed to change market dynamics, challenge established competitors, and create new value propositions.<br><br>
+          <strong>Key Characteristics:</strong> Targeting underserved markets, lower initial prices, innovative value propositions, and reshaping how products are consumed.<br><br>
+          <strong>Examples:</strong> <strong>Spotify</strong> (ad-supported free music tier disrupting upfront music purchases) and <strong>Airbnb</strong> (affordable home-sharing disrupting traditional hotels).
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-block">
+      <div class="topic-title">
+        <span>3. กลยุทธ์การตั้งราคาแบบพลิกผัน 5 รูปแบบยอดนิยม</span>
+        <span class="en">5 Types of Disruptive Pricing Strategies</span>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-box">
+          <span class="lang-label">ภาษาไทย</span>
+          <ol style="padding-left: 1.2rem;">
+            <li><strong>Freemium Pricing (Free + Premium):</strong> ให้ใช้บริการพื้นฐานฟรี เพื่อดึงคนเข้ามาเยอะๆ แล้วเก็บเงินเฉพาะฟีเจอร์พิเศษ (เช่น Spotify, Canva, ChatGPT)</li>
+            <li><strong>Dynamic Pricing (ราคาผันแปรตามเรียลไทม์):</strong> ปรับราคาขึ้นลงอัตโนมัติตามความต้องการ (Demand) และช่วงเวลา (เช่น แอปฯ เรียกรถ Grab/Uber, ตั๋วเครื่องบิน)</li>
+            <li><strong>Penetration Pricing (ราคาเจาะตลาด):</strong> ตั้งราคาเริ่มต้นต่ำมากเพื่อแย่งส่วนแบ่งตลาดอย่างรวดเร็ว</li>
+            <li><strong>Value-Based Pricing (ตั้งราคาตามคุณค่า):</strong> ตั้งราคาตามความพึงพอใจและคุณค่าที่ลูกค้าได้รับจริง</li>
+            <li><strong>Participative Pricing (ลูกค้ามีส่วนกำหนดราคา):</strong> ให้ลูกค้าเลือกจ่ายตามความเหมาะสมในช่วงราคาที่กำหนด (เช่น Pay-what-you-want) สร้างความรู้สึกยุติธรรมและมีส่วนร่วม</li>
+          </ol>
+        </div>
+        <div class="lang-box en-box">
+          <span class="lang-label">English</span>
+          <ol style="padding-left: 1.2rem;">
+            <li><strong>Freemium Pricing:</strong> Basic services are free, while advanced/ad-free premium features require payment.</li>
+            <li><strong>Dynamic Pricing:</strong> Prices adjust in real-time based on demand fluctuations and competitor actions.</li>
+            <li><strong>Penetration Pricing:</strong> Setting a low initial price to quickly capture market share.</li>
+            <li><strong>Value-Based Pricing:</strong> Setting prices based on perceived customer value rather than cost.</li>
+            <li><strong>Participative Pricing:</strong> Customers choose how much to pay within a defined range, boosting engagement and perceived fairness.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-block">
+      <div class="topic-title">
+        <span>4. ความท้าทายและเทรนด์ราคาในอนาคต</span>
+        <span class="en">Challenges & Technology-Driven Trends</span>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-box">
+          <span class="lang-label">ภาษาไทย</span>
+          <ul>
+            <li><strong>ความเสี่ยงที่ต้องระวัง:</strong> อาจจุดชนวน <strong>สงครามราคา (Price Wars)</strong> กับคู่แข่งจนเจ็บตัวทั้งคู่ และเสี่ยงต่อการเกิด <strong>กระแสตีกลับจากลูกค้า (Customer Backlash)</strong> หากลูกค้ารู้สึกว่าไม่ยุติธรรม หรือขึ้นราคาแรงเกินไปหลังจากช่วงโปรโมชันเริ่มต้น</li>
+            <li><strong>แนวทางป้องกัน:</strong> ทำวิจัยตลาดให้รอบคอบ เปิดรับฟีดแบ็ก และปรับราคาอย่างยืดหยุ่น</li>
+            <li><strong>เทรนด์อนาคต:</strong> การใช้ <strong>AI-driven Dynamic Pricing</strong> เสนอราคาและโปรโมชันเฉพาะบุคคล และ <strong>Subscription Model (ระบบสมาชิกจ่ายรายเดือน)</strong> ที่ขยายตัวไปทุกธุรกิจ เช่น ซอฟต์แวร์ อาหาร กาแฟ</li>
+          </ul>
+        </div>
+        <div class="lang-box en-box">
+          <span class="lang-label">English</span>
+          <ul>
+            <li><strong>Challenges:</strong> Risk of triggering destructive <strong>price wars</strong> with incumbents, and <strong>customer backlash</strong> over perceived unfairness or sudden price hikes after low introductory pricing.</li>
+            <li><strong>Mitigation:</strong> Thorough market research, feedback mechanisms, and adaptive pricing.</li>
+            <li><strong>Tech Trends:</strong> <strong>AI-driven dynamic pricing</strong> personalizing offers per user, and the growing prevalence of <strong>subscription models</strong> across industries.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+      <h3 class="sec-title">📚 Chapter 3 Key Vocabulary (คำศัพท์น่าจำ / ศัพท์ยาก / ใช้บ่อยท้ายบทที่ 3)</h3>
+      <div class="table-wrap" id="vocab-table-ch3"></div>
+
+      <!-- Subjective Exercise Section -->
+      <div id="quiz-ch3" style="margin-top:2.25rem;">
+        <div class="quiz-header">
+          <div>
+            <strong>✍️ แบบฝึกหัดอัตนัยบทที่ 3: Pricing Strategies for Disruption (10 ข้อ)</strong>
+            <div style="font-size:0.85rem; color:var(--text-muted);" id="score-ch3">ทำเสร็จ/ตรวจแล้ว: 0 / 10 ข้อ</div>
+          </div>
+          <div class="quiz-controls">
+            <button class="btn-sm" onclick="shuffleChapterQuiz('ch3')">🔀 สลับข้อ</button>
+            <button class="btn-sm" onclick="toggleAppliedOnly('ch3', this)">🔥 เฉพาะโจทย์ประยุกต์</button>
+            <button class="btn-sm btn-primary" onclick="revealAllChapterAnswers('ch3')">👁️ เฉลยทั้งหมดในบทนี้</button>
+            <button class="btn-sm" onclick="resetChapterQuiz('ch3')">🔄 รีเซ็ตบทนี้</button>
+          </div>
+        </div>
+        <div id="questions-ch3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 4 ==================== -->
+  <section id="ch4" class="chapter-section visible">
+    <div class="card">
+      <div class="ch-header">
+        <div>
+          <span class="ch-tag">CHAPTER 4</span>
+          <h2 class="ch-title">Communication in Disruption & IMC (การสื่อสารการตลาดในยุคแห่งการพลิกผัน)</h2>
+          <p class="ch-sub">Customer Journey, Belief Shift (80/20), Content Matrix, POE Media & IMC</p>
+        </div>
+        <button class="btn-sm btn-primary" onclick="scrollToQuiz('quiz-ch4')">📝 ไปทำแบบฝึกหัดบทที่ 4 (15 ข้อ) ↓</button>
+      </div>
+
+      <div class="topic-block">
+      <div class="topic-title">
+        <span>1. ทำไมต้องสื่อสาร? เส้นทางผู้บริโภค และ "ความเชื่อ"</span>
+        <span class="en">Customer Journey & "Start with WHY (Beliefs)"</span>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-box">
+          <span class="lang-label">ภาษาไทย</span>
+          <ul>
+            <li><strong>เส้นทางการตัดสินใจซื้อ (Customer Journey):</strong> เริ่มจาก <em>การรับรู้ (Awareness) -> การพิจารณา (Consideration) -> การค้นหาข้อมูล (Search) -> การซื้อ (Purchase) -> การมีส่วนร่วมและบอกต่อ (Engagement/Advocacy)</em></li>
+            <li><strong>หัวใจสำคัญคือ "ความเชื่อ (Belief)":</strong> ปีเตอร์ ดรักเกอร์ กล่าวว่า <em>"เป้าหมายของการตลาดคือการทำให้การขายไม่จำเป็น"</em> เพราะถ้าลูกค้า <strong>ไม่เชื่อ</strong> เขาก็จะไม่ซื้อ</li>
+            <li><strong>3 ขั้นตอนสร้างความเชื่อ:</strong> (1) หาว่าตอนนี้ลูกค้าเชื่ออะไรอยู่ -> (2) ระบุว่าต้องเปลี่ยนให้เขาเชื่ออะไรถึงจะยอมซื้อ -> (3) สร้างคอนเทนต์เพื่อปั้นความเชื่อนั้น (สัดส่วนคอนเทนต์ที่ดีคือ <strong>ให้ความรู้/คุณค่า 80%</strong> และ <strong>ขายของ/ชวนซื้อ 20%</strong>)</li>
+            <li><strong>AI vs ความเป็นมนุษย์:</strong> ผู้บริโภคยุคนี้โหยหาความจริงใจ (Raw & Real) หากใช้ AI สร้างคอนเทนต์มากเกินไปจนดูปลอม ลูกค้าจะหนี</li>
+          </ul>
+        </div>
+        <div class="lang-box en-box">
+          <span class="lang-label">English</span>
+          <ul>
+            <li><strong>Customer Journey:</strong> Awareness -> Consideration -> Search -> Purchase -> Engagement & Advocacy.</li>
+            <li><strong>It Starts with Belief:</strong> As Peter Drucker said, <em>"The aim of marketing is to make selling unnecessary."</em> If customers don't believe, they won't buy.</li>
+            <li><strong>3 Steps to Build Belief:</strong> (1) Identify prospect's current beliefs -> (2) Identify the required belief for purchase to be obvious -> (3) Create content to build that belief (Rule: <strong>80% Educate, 20% Take Action</strong>).</li>
+            <li><strong>AI & Being Human:</strong> Overusing AI content feels fake; modern audiences crave raw, rare, and authentic human stories.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-block">
+      <div class="topic-title">
+        <span>2. ตารางเมทริกซ์คอนเทนต์ (Content Matrix) และกรณีศึกษา</span>
+        <span class="en">Content Matrix & Case Studies (Prime vs. Liquid Death)</span>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-box">
+          <span class="lang-label">ภาษาไทย</span>
+          การเลือกทำคอนเทนต์แบ่งตาม 2 แกน (สร้างการรับรู้ vs ปิดการขาย และ ใช้อารมณ์ vs ใช้เหตุผล) ได้ 4 กลุ่ม:
+          <ul>
+            <li><strong>Entertain (รับรู้ x อารมณ์):</strong> คลิปไวรัล เกม ควิซ สนุกๆ เพื่อเรียกคนมามุง</li>
+            <li><strong>Educate (รับรู้ x เหตุผล):</strong> อินโฟกราฟิก คู่มือ บทความให้ความรู้</li>
+            <li><strong>Inspire (ปิดการขาย x อารมณ์):</strong> รีวิวจากผู้ใช้จริง เซเลบริตี้ คอมมูนิตี้</li>
+            <li><strong>Convince (ปิดการขาย x เหตุผล):</strong> ตารางสเปกสินค้า กรณีศึกษา (Case studies) เดโมทดลองใช้</li>
+          </ul>
+        </div>
+        <div class="lang-box en-box">
+          <span class="lang-label">English</span>
+          The Content Matrix maps content along <strong>Awareness vs. Purchase</strong> and <strong>Emotional vs. Rational</strong>:
+          <ul>
+            <li><strong>Entertain (Awareness x Emotional):</strong> Virals, quizzes, games, branded videos.</li>
+            <li><strong>Educate (Awareness x Rational):</strong> Infographics, guides, trend reports.</li>
+            <li><strong>Inspire (Purchase x Emotional):</strong> Reviews, community forums, celebrity endorsements.</li>
+            <li><strong>Convince (Purchase x Rational):</strong> Data sheets, case studies, checklists, interactive demos.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="analogy-box">
+        <strong>💡 บทเรียนจาก 2 แบรนด์ดัง:</strong><br>
+        • <strong>Prime Hydration (บทเรียนเรื่องกระแสชั่วคราว):</strong> เครื่องดื่มของยูทูบเบอร์ชื่อดังที่ช่วงแรกคนต่อคิวซื้อจนหมดเกลี้ยง แต่สุดท้ายไปกองในกระบะลดราคา สะท้อนว่ากระแสอินฟลูเอนเซอร์อยู่ได้ไม่นานหากขาดพื้นฐานการตลาดที่ดี (การกระจายสินค้า ราคาที่เหมาะสม และจุดขายที่ยั่งยืน)<br>
+        • <strong>Liquid Death (พลิกน้ำเปล่าธรรมดาให้น่าตื่นเต้น):</strong> ใช้วางตำแหน่งแบรนด์แบบขบถ (น้ำดื่มกระป๋องลายหัวกะโหลก สโลแกน "Murder Your Thirst") ใช้ความบันเทิง (Brandertainment) ตลกร้าย และพันธกิจรักษ์โลก "Death to Plastic" (ใช้กระป๋องอะลูมิเนียมแทนขวดพลาสติก) จนสร้างแบรนด์ที่แข็งแกร่งและยั่งยืน
+      </div>
+    </div>
+
+    <div class="topic-block">
+      <div class="topic-title">
+        <span>3. การสื่อสารการตลาดแบบบูรณาการ (IMC) และประเภทสื่อ</span>
+        <span class="en">Integrated Marketing Communication (IMC) & Media Types</span>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-box">
+          <span class="lang-label">ภาษาไทย</span>
+          <strong>IMC</strong> คือการผสานเครื่องมือสื่อสารทุกช่องทาง (โฆษณา ดิจิทัล โปรโมชัน ประชาสัมพันธ์ อีเวนต์ พนักงานขาย) ให้ส่งสารไปในทิศทางเดียวกันอย่างสม่ำเสมอ (Consistency) โดยยึด 4 เสาหลัก: <strong>Content (พูดอะไร) - Channels (สื่อไหน) - Stakeholders (บอกใคร) - Results (วัดผลอย่างไร)</strong><br><br>
+          <strong>สื่อ 3 ประเภท (POE Media):</strong>
+          <ul>
+            <li><strong>Owned Media (สื่อที่เราเป็นเจ้าของ):</strong> เว็บไซต์ เพจของแบรนด์ ควบคุมได้ 100%</li>
+            <li><strong>Paid Media (สื่อที่จ่ายเงินซื้อ):</strong> โฆษณา Facebook Ads, ยิงแอด, จ้างอินฟลูฯ</li>
+            <li><strong>Earned Media (สื่อที่ได้มาฟรีจากการบอกต่อ):</strong> รีวิวจากลูกค้า ข่าวที่สื่อเอาไปลง ควบคุมไม่ได้แต่ <strong>น่าเชื่อถือที่สุด</strong></li>
+          </ul>
+        </div>
+        <div class="lang-box en-box">
+          <span class="lang-label">English</span>
+          <strong>IMC</strong> unifies all communication tools around 4 pillars: <strong>Content (What)</strong>, <strong>Channels (Where)</strong>, <strong>Stakeholders (Whom)</strong>, and <strong>Results (Why/ROI)</strong>, ensuring message consistency.<br><br>
+          <strong>Media Classification (POE):</strong>
+          <ul>
+            <li><strong>Owned Media:</strong> Brand website/social pages (full control).</li>
+            <li><strong>Paid Media:</strong> Facebook Ads, paid influencers (pay for reach).</li>
+            <li><strong>Earned Media:</strong> Organic word-of-mouth and user reviews (uncontrolled, but carries the <strong>highest trust</strong>).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-block">
+      <div class="topic-title">
+        <span>4. เป้าหมายหลัก 3 ประการของการสื่อสาร & เทรนด์ปัจจุบัน</span>
+        <span class="en">3 Main Objectives & Current Communication Trends</span>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-box">
+          <span class="lang-label">ภาษาไทย</span>
+          <strong>3 เป้าหมายหลักของการทำแคมเปญ:</strong>
+          <ol style="padding-left: 1.2rem;">
+            <li><strong>Branding (สร้างความแตกต่าง):</strong> เช่น FamilyMart ไต้หวันออกไอศกรีมซอฟต์เสิร์ฟ หรือ 7-Eleven ทำร้านธีมพิเศษเพื่อหนีความจำเจ</li>
+            <li><strong>Selling (กระตุ้นยอดขาย):</strong> เช่น คลิปไวรัลของ Dollar Shave Club ที่ตลกและปิดการขายชุดมีดโกน $5 ได้ถล่มทลาย</li>
+            <li><strong>Happening (สร้างกระแสและดึงคนเข้าหา):</strong> เช่น การเปิดตัวร้าน Abercrombie & Fitch ที่กินซ่า โตเกียว จนคนต่อคิวยาวเหยียด</li>
+          </ol>
+          <strong>เทรนด์ปัจจุบัน:</strong> การตลาดแบบสนทนา (Conversational), ค้นหาด้วยเสียง, คอนเทนต์หายได้ (Stories), ไลฟ์สดขายของ, AR/VR, และ <strong>Virtual Influencers</strong> (อินฟลูเอนเซอร์เสมือนจริงที่สร้างด้วยคอมพิวเตอร์)
+        </div>
+        <div class="lang-box en-box">
+          <span class="lang-label">English</span>
+          <strong>3 Main Campaign Objectives:</strong>
+          <ol style="padding-left: 1.2rem;">
+            <li><strong>Branding (To Differentiate):</strong> e.g., FamilyMart's soft-serve ice cream and 7-Eleven's themed stores in Taiwan.</li>
+            <li><strong>Selling (To Boost Sales):</strong> e.g., Dollar Shave Club's hilarious viral launch video.</li>
+            <li><strong>Happening (To Increase Traffic):</strong> e.g., Abercrombie & Fitch's massive crowd-drawing flagship opening in Ginza, Tokyo.</li>
+          </ol>
+          <strong>Current Trends:</strong> Conversational marketing, voice search, disappearing content, influencer live streaming, AR/VR, UGC campaigns, and <strong>Virtual Influencers</strong>.
+        </div>
+      </div>
+    </div>
+
+      <h3 class="sec-title">📚 Chapter 4 Key Vocabulary (คำศัพท์น่าจำ / ศัพท์ยาก / ใช้บ่อยท้ายบทที่ 4)</h3>
+      <div class="table-wrap" id="vocab-table-ch4"></div>
+
+      <!-- Subjective Exercise Section -->
+      <div id="quiz-ch4" style="margin-top:2.25rem;">
+        <div class="quiz-header">
+          <div>
+            <strong>✍️ แบบฝึกหัดอัตนัยบทที่ 4: Communication in Disruption & IMC (10 ข้อ)</strong>
+            <div style="font-size:0.85rem; color:var(--text-muted);" id="score-ch4">ทำเสร็จ/ตรวจแล้ว: 0 / 10 ข้อ</div>
+          </div>
+          <div class="quiz-controls">
+            <button class="btn-sm" onclick="shuffleChapterQuiz('ch4')">🔀 สลับข้อ</button>
+            <button class="btn-sm" onclick="toggleAppliedOnly('ch4', this)">🔥 เฉพาะโจทย์ประยุกต์</button>
+            <button class="btn-sm btn-primary" onclick="revealAllChapterAnswers('ch4')">👁️ เฉลยทั้งหมดในบทนี้</button>
+            <button class="btn-sm" onclick="resetChapterQuiz('ch4')">🔄 รีเซ็ตบทนี้</button>
+          </div>
+        </div>
+        <div id="questions-ch4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 5 ==================== -->
+  <section id="ch5" class="chapter-section visible">
+    <div class="card">
+      <div class="ch-header">
+        <div>
+          <span class="ch-tag">CHAPTER 5</span>
+          <h2 class="ch-title">Digital Marketing, Metamarketing & What's Next? (การตลาดดิจิทัลและอนาคต)</h2>
+          <p class="ch-sub">Omnichannel vs. Metamarketing, The Third Place, PESTEL/VRIO, Mega Trends & Digital Transformation</p>
+        </div>
+        <button class="btn-sm btn-primary" onclick="scrollToQuiz('quiz-ch5')">📝 ไปทำแบบฝึกหัดบทที่ 5 (15 ข้อ) ↓</button>
+      </div>
+
+      <div class="topic-block">
+      <div class="topic-title">
+        <span>1. ยุคของประสบการณ์ดื่มด่ำ: จาก Omnichannel สู่ Metamarketing</span>
+        <span class="en">Immersive Marketing: Omnichannel vs. Metamarketing</span>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-box">
+          <span class="lang-label">ภาษาไทย</span>
+          การเติบโตของคนรุ่นใหม่ (Gen Z และ Gen Alpha) ทำให้การตลาดต้องผสานข้อดีของโลกออฟไลน์ (สัมผัสได้จริง มีปฏิสัมพันธ์ระหว่างมนุษย์) เข้ากับโลกออนไลน์ (ปรับแต่งเฉพาะบุคคลได้ในวงกว้าง):
+          <ul>
+            <li><strong>Multichannel:</strong> ออนไลน์ <em>หรือ</em> ออฟไลน์ (แยกส่วนกัน)</li>
+            <li><strong>Omnichannel:</strong> ออนไลน์ <em>และ</em> ออฟไลน์ (เชื่อมถึงกันไร้รอยต่อ)</li>
+            <li><strong>Metamarketing (ขั้นกว่าของ Omni):</strong> ออนไลน์ <em>ใน</em> ออฟไลน์ และ ออฟไลน์ <em>ใน</em> ออนไลน์! คือการหลอมรวมโลกจริงและโลกเสมือนให้เป็นประสบการณ์ที่ดื่มด่ำ (Immersive)</li>
+          </ul>
+          <strong>3 ชั้นของ Metamarketing:</strong> (1) <em>ชั้นประสบการณ์ (Experience):</em> ประสาทสัมผัสทั้ง 5, พื้นที่อัจฉริยะ (เช่น Amazon Go เดินหยิบของแล้วเดินออกได้เลย), เมตาเวิร์ส -> (2) <em>ชั้นสภาพแวดล้อม (Environment):</em> AR/VR, Extended Reality -> (3) <em>ชั้นเทคโนโลยีขับเคลื่อน (Enabler):</em> IoT, AI, Spatial Computing, Blockchain
+        </div>
+        <div class="lang-box en-box">
+          <span class="lang-label">English</span>
+          Driven by digital natives (Gen Z & Alpha), marketing blends offline multisensory/human touch with online scalable personalization:
+          <ul>
+            <li><strong>Multichannel:</strong> Online OR Offline (Independent).</li>
+            <li><strong>Omnichannel:</strong> Online AND Offline (Integrated).</li>
+            <li><strong>Metamarketing:</strong> Online IN Offline (and vice versa)—unifying physical and virtual spaces into immersive experiences.</li>
+          </ul>
+          <strong>3 Layers of Metamarketing:</strong> (1) <em>Experience Layer</em> (Multisensory, Spatial e.g. Just Walk Out, Metaverse), (2) <em>Environment Layer</em> (Extended Reality/XR), (3) <em>Enabler Layer</em> (IoT, AI, Spatial Computing, AR/VR, Blockchain).
+        </div>
+      </div>
+      <div class="analogy-box">
+        <strong>💡 ตัวอย่างการผสานโลกจริงและดิจิทัล (Hybrid Experiences):</strong><br>
+        • <strong>Coca-Cola Creations Y3000:</strong> ใช้ AI ร่วมกับมนุษย์จินตนาการรสชาติโค้กในปี ค.ศ. 3000 และจัดแสดงภาพ 3 มิติสุดล้ำที่ Las Vegas Sphere<br>
+        • <strong>IKEA Place App:</strong> ใช้เทคโนโลยี AR ให้ลูกค้าส่องกล้องมือถือวางเฟอร์นิเจอร์จำลองในห้องนั่งเล่นจริงก่อนตัดสินใจซื้อ<br>
+        • <strong>The Third Place (พื้นที่ที่สาม):</strong> การสร้างหน้าร้านให้เป็นมากกว่าที่ซื้อของ แต่เป็นพื้นที่พักผ่อนและพบปะผู้คน (รองจากบ้านและที่ทำงาน) เช่น <em>Nike House of Innovation</em>, <em>Lancôme Flagship</em> หรือการฟื้นคืนชีพของร้านหนังสือ <em>Barnes & Noble</em>
+      </div>
+    </div>
+
+    <div class="topic-block">
+      <div class="topic-title">
+        <span>2. วิวัฒนาการแนวคิดการตลาด (จากยุคผลิต สู่ยุคสังคม + ดิจิทัล)</span>
+        <span class="en">Evolution of Marketing Concepts (Societal + Digital)</span>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-box">
+          <span class="lang-label">ภาษาไทย</span>
+          แนวคิดการตลาดพัฒนาผ่าน 6 ยุค: (1) ยุคเน้นการผลิต (Production) -> (2) ยุคเน้นตัวสินค้า (Product) -> (3) ยุคเน้นการขาย/ลดแลกแจกแถม (Selling) -> (4) ยุคยึดลูกค้าเป็นศูนย์กลาง (Marketing) -> (5) <strong>ยุคการตลาดเพื่อสังคม (Societal Marketing):</strong> ดูแลสิ่งแวดล้อมและแบ่งปันคุณค่า -> (6) <strong>ยุคการตลาดดิจิทัล (Digital Marketing):</strong> ใช้เทคโนโลยีสร้างความโปร่งใสและความเชื่อใจ<br><br>
+          <strong>อนาคตคือการผสาน Societal + Digital:</strong> ธุรกิจต้องสร้างสมดุล 3 ด้าน คือ <em>กำไรบริษัท + ความพึงพอใจลูกค้า + ความเป็นอยู่ที่ดีของสังคม</em> (เช่น แบรนด์เสื้อผ้า Reformation ที่เน้นความยั่งยืน หรือ Amazon Go ที่ใช้เทคโนโลยีลดขั้นตอน)
+        </div>
+        <div class="lang-box en-box">
+          <span class="lang-label">English</span>
+          Marketing evolved from Production, Product, Selling, and Customer-centric Marketing into <strong>Societal Marketing</strong> (sustainability, shared value) and <strong>Digital Marketing</strong> (digital transformation, trust).<br><br>
+          <strong>Future Synergy:</strong> Combining Societal + Digital Marketing balances <em>Company Profits + Consumer Satisfaction + Society Well-being</em> (e.g., Reformation's sustainable fashion and Amazon Go's frictionless tech).
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-block">
+      <div class="topic-title">
+        <span>3. โลกยุคปั่นป่วน (Time of Monsters) และกรอบการปรับตัว</span>
+        <span class="en">What's Next? Strategic Frameworks & Mega Trends</span>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-box">
+          <span class="lang-label">ภาษาไทย</span>
+          โลกกำลังเผชิญพายุความท้าทายรอบด้าน (ภูมิรัฐศาสตร์ สงครามการค้า สินค้าจีนทะลัก โลกร้อน สังคมสูงวัย AI แย่งงาน) ธุรกิจต้องวิเคราะห์ 2 ด้านเพื่อขยับตัว (Move):
+          <ul>
+            <li><strong>มองจากภายนอกสู่ภายใน (Outside-in):</strong> วิเคราะห์ปัจจัยมหภาคด้วย <strong>PESTEL</strong> (การเมือง เศรษฐกิจ สังคม เทคโนโลยี สิ่งแวดล้อม กฎหมาย) และความต้องการลูกค้า</li>
+            <li><strong>มองจากภายในสู่ภายนอก (Inside-out):</strong> ตรวจสอบจุดแข็งภายในด้วย <strong>VRIO Framework</strong> เพื่อสร้างความได้เปรียบที่ยั่งยืนและทำ R&D</li>
+          </ul>
+          <strong>เมกะเทรนด์โลกและไทย (Mega Trends):</strong> เป้าหมายความยั่งยืน <strong>SDGs 17 ข้อ</strong>, การขยายตัวของเมือง (Urbanization - ปี 2030 คน 70% จะอยู่ในเมือง), หุ่นยนต์และระบบอัตโนมัติ, เทรนด์รักสุขภาพ, <strong>สังคมผู้สูงอายุ (Aging Society)</strong> ในไทย (วัยทำงานลดลง ค่าใช้จ่ายสุขภาพพุ่ง), เขตพัฒนาพิเศษ EEC, <strong>Sharing Economy</strong> (เศรษฐกิจแบ่งปัน เช่น Grab, Airbnb) และ <strong>TikTok Economy</strong> ที่คนใช้เวลาอยู่บนแอปฯ แซงหน้าแพลตฟอร์มอื่น
+        </div>
+        <div class="lang-box en-box">
+          <span class="lang-label">English</span>
+          In an era of disruption (trade wars, climate risk, AI disruption, household debt), businesses must align:
+          <ul>
+            <li><strong>Outside-in Analysis:</strong> Scan macro forces via <strong>PESTEL</strong> (Political, Economic, Social, Tech, Environmental, Legal) and customer insights.</li>
+            <li><strong>Inside-out Analysis:</strong> Build competitive advantage and value propositions using the <strong>VRIO Framework</strong> and R&D.</li>
+          </ul>
+          <strong>Global & Thai Mega Trends:</strong> UN 17 <strong>SDGs</strong>, <strong>Urbanization</strong> (70% in cities by 2030), Robotics & Automation, Health & Wellness, Thailand's <strong>Aging Society</strong> (shrinking workforce), <strong>Sharing Economy</strong> (temporary access via platforms), and the <strong>TikTok Economy</strong>.
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-block">
+      <div class="topic-title">
+        <span>4. การเปลี่ยนผ่านสู่ดิจิทัล 5 ด้าน และห่วงโซ่อุปทานที่ยั่งยืน</span>
+        <span class="en">5 Fronts of Digital Transformation & Sustainable Supply Chain</span>
+      </div>
+      <div class="bilingual-grid">
+        <div class="lang-box">
+          <span class="lang-label">ภาษาไทย</span>
+          <strong>การทำ Digital Transformation ต้องทำพร้อมกัน 5 ด้าน:</strong> (1) สิ่งที่เราขาย (สินค้า/นวัตกรรม), (2) วิธีที่เราผลิต (ซัพพลายเชน), (3) วิธีที่เราขาย (ประสบการณ์ลูกค้า), (4) โครงสร้างพื้นฐาน IT และความปลอดภัยไซเบอร์, และ (5) ทักษะดิจิทัลของบุคลากร (Workforce)<br><br>
+          <strong>แนวทางใช้เทคโนโลยีสร้างความโปร่งใสในซัพพลายเชน:</strong>
+          <ul>
+            <li><strong>Control Orientation (เน้นควบคุมตรวจสอบ):</strong> ใช้เซ็นเซอร์ IoT, กล้อง, RFID, Blockchain เก็บข้อมูลซัพพลายเออร์แบบเรียลไทม์ให้แม่นยำและปลอดภัย</li>
+            <li><strong>Relational Orientation (เน้นความร่วมมือ):</strong> ใช้แพลตฟอร์มสื่อสาร สายด่วนแรงงาน และเวทีแลกเปลี่ยนเพื่อสร้างความสัมพันธ์ที่ดีและร่วมมือกันแก้ปัญหาความยั่งยืน</li>
+          </ul>
+        </div>
+        <div class="lang-box en-box">
+          <span class="lang-label">English</span>
+          <strong>5 Interconnected Fronts of Digital Transformation:</strong> (1) What we sell, (2) How we produce it, (3) How we sell it, (4) Our IT backbone & security, and (5) Our workforce digital skills.<br><br>
+          <strong>Tech Orientations for Supply Chain Transparency:</strong>
+          <ul>
+            <li><strong>Control Orientation:</strong> Uses tech (IoT, RFID, Blockchain, audits) to monitor supplier practices efficiently and securely in real time.</li>
+            <li><strong>Relational Orientation:</strong> Uses tech (worker helplines, multi-stakeholder forums) to foster dialogue, trust, and sustainability collaboration.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+      <h3 class="sec-title">📚 Chapter 5 Key Vocabulary (คำศัพท์น่าจำ / ศัพท์ยาก / ใช้บ่อยท้ายบทที่ 5)</h3>
+      <div class="table-wrap" id="vocab-table-ch5"></div>
+
+      <!-- Subjective Exercise Section -->
+      <div id="quiz-ch5" style="margin-top:2.25rem;">
+        <div class="quiz-header">
+          <div>
+            <strong>✍️ แบบฝึกหัดอัตนัยบทที่ 5: Digital Marketing, Metamarketing & What's Next? (10 ข้อ)</strong>
+            <div style="font-size:0.85rem; color:var(--text-muted);" id="score-ch5">ทำเสร็จ/ตรวจแล้ว: 0 / 10 ข้อ</div>
+          </div>
+          <div class="quiz-controls">
+            <button class="btn-sm" onclick="shuffleChapterQuiz('ch5')">🔀 สลับข้อ</button>
+            <button class="btn-sm" onclick="toggleAppliedOnly('ch5', this)">🔥 เฉพาะโจทย์ประยุกต์</button>
+            <button class="btn-sm btn-primary" onclick="revealAllChapterAnswers('ch5')">👁️ เฉลยทั้งหมดในบทนี้</button>
+            <button class="btn-sm" onclick="resetChapterQuiz('ch5')">🔄 รีเซ็ตบทนี้</button>
+          </div>
+        </div>
+        <div id="questions-ch5"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== VOCABULARY & FLASHCARDS SECTION ==================== -->
+  <section id="vocab" class="chapter-section">
+    <div class="card">
+      <div class="ch-header">
+        <div>
+          <span class="ch-tag">FLASHCARDS &amp; SEARCH</span>
+          <h2 class="ch-title">คลังคำศัพท์รวมทั้ง 5 บท (Master Vocabulary)</h2>
+          <p class="ch-sub">ค้นหาคำศัพท์ หรือเปิดโหมด Flashcards เพื่อซ่อนคำแปลแล้วแตะการ์ดเพื่อทายความหมาย</p>
+        </div>
+      </div>
+      <div class="vocab-toolbar">
+        <input type="text" id="vocabSearch" class="search-input" placeholder="🔍 พิมพ์ค้นหาคำศัพท์อังกฤษหรือความหมายภาษาไทย..." oninput="renderMasterVocab()">
+        <select id="vocabChapterFilter" class="btn-sm" onchange="renderMasterVocab()">
+          <option value="all">ทุกบท (ทั้ง 5 บท)</option>
+          <option value="ch1">บทที่ 1: Product Strategy</option>
+          <option value="ch2">บทที่ 2: Marketing Channel &amp; Place</option>
+          <option value="ch3">บทที่ 3: Pricing Strategies</option>
+          <option value="ch4">บทที่ 4: Communication &amp; IMC</option>
+          <option value="ch5">บทที่ 5: Digital &amp; Future Marketing</option>
+        </select>
+        <button class="btn-sm btn-primary" id="flashcardMaskBtn" onclick="toggleFlashcardMask()">🙈 ซ่อนคำแปล (โหมดทายศัพท์)</button>
+      </div>
+      <div class="vocab-grid" id="masterVocabGrid"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+// ==================== DATA: VOCABULARY ====================
+const VOCAB_DATA = {
+  "ch1": [
+    {
+      "term": "Friction / Pain Point",
+      "tag": "ใช้บ่อยมาก",
+      "th": "ความติดขัด / จุดที่เป็นปัญหาของลูกค้า",
+      "def": "ความยุ่งยากหรือความไม่สะดวกที่ลูกค้าเจอขณะซื้อหรือใช้สินค้า ซึ่งเป็นจุดเริ่มต้นของการพัฒนาสินค้าใหม่"
+    },
+    {
+      "term": "Co-creation",
+      "tag": "ศัพท์เฉพาะการตลาด",
+      "th": "การร่วมกันสร้างสรรค์คุณค่า",
+      "def": "การเปิดโอกาสให้ลูกค้าเข้ามามีส่วนร่วมในการออกไอเดีย ทดลองใช้ และพัฒนาสินค้าร่วมกับแบรนด์"
+    },
+    {
+      "term": "Ecosystem Logic",
+      "tag": "แนวคิดยุคใหม่",
+      "th": "ตรรกะเชิงระบบนิเวศ",
+      "def": "แนวคิดการสร้างคุณค่าที่ไม่ได้ทำคนเดียว แต่เชื่อมโยงผู้ใช้ คู่ค้า และเทคโนโลยี (AI) เข้าด้วยกัน"
+    },
+    {
+      "term": "Brand Advocates",
+      "tag": "ศัพท์น่าจำ",
+      "th": "ผู้สนับสนุนและปกป้องแบรนด์",
+      "def": "ลูกค้าที่รักและเชื่อมั่นในแบรนด์มากจนช่วยแนะนำ บอกต่อ และปกป้องแบรนด์โดยไม่รับค่าจ้าง"
+    },
+    {
+      "term": "Product Sense",
+      "tag": "ศัพท์ยาก / เชิงลึก",
+      "th": "สัญชาตญาณและความเข้าใจในผลิตภัณฑ์",
+      "def": "ทักษะการเข้าใจลูกค้าและตลาดอย่างลึกซึ้งเพื่อตัดสินใจว่า \"ควรสร้างอะไร\" ซึ่งเป็นสิ่งที่ AI ทำแทนมนุษย์ไม่ได้"
+    },
+    {
+      "term": "Form Factor",
+      "tag": "ศัพท์เชิงออกแบบ",
+      "th": "รูปแบบ ขนาด และลักษณะทางกายภาพของสินค้า",
+      "def": "การปรับเปลี่ยนขนาดหรือรูปทรง (เช่น ขนมชิ้นเล็กลง) เพื่อสร้างหมวดหมู่สินค้าใหม่และทำให้กินซ้ำได้ง่ายขึ้น"
+    }
+  ],
+  "ch2": [
+    {
+      "term": "D2C (Direct-to-Customer)",
+      "tag": "ใช้บ่อยมาก",
+      "th": "การขายตรงจากผู้ผลิตสู่ผู้บริโภค",
+      "def": "โมเดลธุรกิจที่แบรนด์ขายสินค้าให้ลูกค้าโดยตรงผ่านเว็บไซต์หรือโซเชียลของตัวเอง โดยตัดพ่อค้าคนกลางออก"
+    },
+    {
+      "term": "Intermediaries / Middlemen",
+      "tag": "ศัพท์ธุรกิจพื้นฐาน",
+      "th": "ตัวกลางทางการตลาด / พ่อค้าคนกลาง",
+      "def": "ผู้ค้าส่ง (Wholesaler) ผู้ค้าปลีก (Retailer) หรือแพลตฟอร์มที่ทำหน้าที่กระจายสินค้าจากผู้ผลิตไปยังผู้ซื้อ"
+    },
+    {
+      "term": "Brick-and-Mortar",
+      "tag": "สำนวนธุรกิจน่าจำ",
+      "th": "ร้านค้าที่มีหน้าร้านทางกายภาพ",
+      "def": "คำเปรียบเปรยถึงธุรกิจที่มีอาคารร้านค้าจับต้องได้จริง (ตรงข้ามกับร้านค้าออนไลน์ล้วน)"
+    },
+    {
+      "term": "Omnichannel",
+      "tag": "สำคัญมาก",
+      "th": "การตลาดแบบไร้รอยต่อทุกช่องทาง",
+      "def": "การเชื่อมต่อข้อมูลและประสบการณ์ระหว่างหน้าร้าน เว็บไซต์ และแอปพลิเคชันให้เป็นหนึ่งเดียวกัน"
+    },
+    {
+      "term": "Economies of Scale",
+      "tag": "ศัพท์เศรษฐศาสตร์",
+      "th": "การประหยัดต่อขนาด",
+      "def": "การผลิตสินค้าในปริมาณมากๆ ทำให้ต้นทุนเฉลี่ยต่อหน่วยลดลง"
+    },
+    {
+      "term": "Gamification",
+      "tag": "เทรนด์การตลาด",
+      "th": "การนำกลไกของเกมมาประยุกต์ใช้",
+      "def": "การใส่ระบบสะสมแต้ม ภารกิจ หรือรางวัลในแอปฯ ช้อปปิ้ง เพื่อกระตุ้นให้ลูกค้าสนุกและใช้งานบ่อยขึ้น"
+    }
+  ],
+  "ch3": [
+    {
+      "term": "Price Floor / Price Ceiling",
+      "tag": "ศัพท์พื้นฐานสำคัญ",
+      "th": "พื้นราคา / เพดานราคา",
+      "def": "Price Floor คือราคาต่ำสุดที่คุ้มทุน (ต่ำกว่านี้ขาดทุน) ส่วน Price Ceiling คือราคาสูงสุดที่ลูกค้ายอมจ่าย"
+    },
+    {
+      "term": "Freemium Model",
+      "tag": "ใช้บ่อยในธุรกิจดิจิทัล",
+      "th": "โมเดลให้ใช้ฟรี + เก็บเงินส่วนเสริม",
+      "def": "มาจากคำว่า Free + Premium ใช้ดึงดูดผู้ใช้จำนวนมากให้ลองใช้ฟรีก่อนอัปเกรดเป็นแบบเสียเงิน"
+    },
+    {
+      "term": "Dynamic Pricing",
+      "tag": "ใช้บ่อยมาก",
+      "th": "การตั้งราคาแบบผันแปรตามเรียลไทม์",
+      "def": "ราคาที่เปลี่ยนแปลงตลอดเวลาตามอุปสงค์-อุปทาน ช่วงเวลา หรือพฤติกรรมผู้ซื้อ เช่น ค่าโดยสารช่วงฝนตก"
+    },
+    {
+      "term": "Underserved Markets",
+      "tag": "ศัพท์กลยุทธ์",
+      "th": "ตลาดกลุ่มที่ยังไม่ได้รับการตอบสนองที่ดีพอ",
+      "def": "กลุ่มลูกค้าที่ถูกมองข้ามเพราะสินค้าราคาแพงเกินไปหรือเข้าถึงยาก ซึ่งเป็นเป้าหมายหลักของธุรกิจ Disruptive"
+    },
+    {
+      "term": "Customer Backlash",
+      "tag": "ศัพท์ยาก / น่าจำ",
+      "th": "กระแสต่อต้านหรือความไม่พอใจจากลูกค้า",
+      "def": "ปฏิกิริยาตีกลับอย่างรุนแรงเมื่อลูกค้ารู้สึกว่าแบรนด์เอาเปรียบ เช่น ขึ้นราคาค่าสมาชิกกะทันหัน"
+    },
+    {
+      "term": "Subscription Model",
+      "tag": "ใช้บ่อยมาก",
+      "th": "โมเดลธุรกิจแบบสมัครสมาชิก",
+      "def": "การจ่ายเงินเป็นรายเดือนหรือรายปีเพื่อเข้าถึงสินค้าหรือบริการอย่างต่อเนื่อง (เช่น Netflix, Spotify)"
+    }
+  ],
+  "ch4": [
+    {
+      "term": "IMC (Integrated Marketing Communication)",
+      "tag": "หัวใจสำคัญ",
+      "th": "การสื่อสารการตลาดแบบบูรณาการ",
+      "def": "การวางแผนให้ทุกช่องทางการสื่อสารของแบรนด์พูดเรื่องเดียวกันไปในทิศทางเดียวกันเพื่อสร้างพลังทวีคูณ"
+    },
+    {
+      "term": "Brandertainment",
+      "tag": "ศัพท์ผสมยุคใหม่",
+      "th": "การสร้างแบรนด์ผ่านความบันเทิง",
+      "def": "มาจาก Brand + Entertainment การทำโฆษณาให้สนุกเหมือนดูหนังหรือรายการบันเทิงจนคนอยากดูเองโดยไม่รู้สึกถูกยัดเยียด"
+    },
+    {
+      "term": "Earned Media",
+      "tag": "ศัพท์สื่อการตลาด",
+      "th": "สื่อที่ได้มาจากการบอกต่อโดยไม่ต้องซื้อ",
+      "def": "รีวิวของลูกค้า การแชร์ต่อ หรือการพูดถึงบนโซเชียล ซึ่งสร้างความน่าเชื่อถือได้มากกว่าโฆษณาที่แบรนด์จ่ายเงินเอง"
+    },
+    {
+      "term": "UGC (User-Generated Content)",
+      "tag": "ใช้บ่อยมาก",
+      "th": "คอนเทนต์ที่ผู้ใช้งานสร้างขึ้นเอง",
+      "def": "รูปภาพ คลิปรีวิว หรือโพสต์ที่ลูกค้าทำขึ้นเองหลังใช้สินค้า ซึ่งดูจริงใจและกระตุ้นการตัดสินใจซื้อได้ดี"
+    },
+    {
+      "term": "Transient Hype",
+      "tag": "ศัพท์ยาก / น่าจำ",
+      "th": "กระแสเห่อที่มาไวไปไว (ชั่วคราว)",
+      "def": "ปรากฏการณ์ที่สินค้าดังเป็นพลุแตกช่วงสั้นๆ เพราะอินฟลูเอนเซอร์ แต่ยอดขายร่วงอย่างรวดเร็วเพราะขาดคุณค่าที่แท้จริง"
+    },
+    {
+      "term": "Virtual Influencer",
+      "tag": "เทรนด์ดิจิทัล",
+      "th": "อินฟลูเอนเซอร์เสมือนจริง",
+      "def": "ตัวละครหรือโมเดลที่สร้างขึ้นด้วย AI/CGI แต่มีบัญชีโซเชียล มีบุคลิก และรับงานรีวิวสินค้าเหมือนคนจริง"
+    }
+  ],
+  "ch5": [
+    {
+      "term": "Metamarketing",
+      "tag": "คำศัพท์ขั้นสูง",
+      "th": "การตลาดที่หลอมรวมโลกจริงและโลกเสมือน",
+      "def": "ขั้นกว่าของ Omnichannel ที่นำเทคโนโลยีดิจิทัล (เช่น AR/VR/IoT) เข้ามาสร้างประสบการณ์ดื่มด่ำในร้านค้าจริง"
+    },
+    {
+      "term": "The Third Place",
+      "tag": "แนวคิดการสร้างแบรนด์",
+      "th": "พื้นที่ที่สาม (รองจากบ้านและที่ทำงาน)",
+      "def": "การออกแบบร้านค้าให้เป็นพื้นที่พักผ่อน พบปะ และสร้างชุมชน ทำให้ลูกค้าอยากมาใช้เวลาอยู่กับแบรนด์นานๆ"
+    },
+    {
+      "term": "Product Commoditization",
+      "tag": "ศัพท์ยาก / เชิงกลยุทธ์",
+      "th": "การที่สินค้ากลายเป็นของธรรมดาที่เหมือนกันหมด",
+      "def": "เมื่อลูกค้าเทียบสเปกบนเน็ตได้ง่าย สินค้าจึงดูไม่ต่างกัน จนต้องตัดราคาแข่ง ทางรอดคือต้องสร้างนวัตกรรมด้านประสบการณ์"
+    },
+    {
+      "term": "Sharing Economy",
+      "tag": "ใช้บ่อยมาก",
+      "th": "เศรษฐกิจแบ่งปัน",
+      "def": "ระบบเศรษฐกิจที่ใช้แพลตฟอร์มออนไลน์เป็นตัวกลางให้คนมาเช่าหรือแบ่งปันทรัพยากรกันชั่วคราวโดยไม่ต้องซื้อขาด (เช่น Grab, Airbnb)"
+    },
+    {
+      "term": "Aging Society",
+      "tag": "เมกะเทรนด์สำคัญ",
+      "th": "สังคมผู้สูงอายุ",
+      "def": "โครงสร้างประชากรที่คนสูงวัยมีสัดส่วนเพิ่มขึ้นอย่างรวดเร็ว ส่งผลให้แรงงานลดลงและเกิดตลาดสินค้า/บริการสำหรับผู้สูงวัย"
+    },
+    {
+      "term": "Digital Transformation",
+      "tag": "ใช้บ่อยมาก",
+      "th": "การเปลี่ยนผ่านองค์กรสู่ยุคดิจิทัล",
+      "def": "การนำเทคโนโลยีดิจิทัลมาปรับเปลี่ยนโมเดลธุรกิจ การผลิต การขาย และทักษะพนักงานทั้งองค์กร ไม่ใช่แค่การเปิดเพจขายของ"
+    }
+  ]
+};
+
+// ==================== DATA: 50 SUBJECTIVE QUESTIONS (10 PER CHAPTER) ====================
+const QUIZ_DATA = {
+  "ch1": [
+    {
+      "id": "c1q1",
+      "num": 1,
+      "isApplied": false,
+      "badge": "ข้อที่ 1 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "จงอธิบายความแตกต่างระหว่างแนวคิดการทำสินค้าแบบ Factory Logic, Customer Logic และ Ecosystem Logic พร้อมยกตัวอย่างสั้นๆ ประกอบ",
+      "q_en": "Explain the differences between Factory Logic, Customer Logic, and Ecosystem Logic in product strategy, with brief examples.",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          1. <strong>Factory Logic:</strong> เน้นผลิตสินค้ามาตรฐานแบบเดียวจำนวนมากเพื่อลดต้นทุนและขายให้คนหมู่มาก เช่น รถยนต์ยุคแรกที่มีสีเดียวรุ่นเดียว<br>\n          2. <strong>Customer Logic:</strong> ยึดความต้องการของลูกค้าเป็นศูนย์กลาง ออกแบบสินค้าให้ตอบโจทย์เฉพาะกลุ่มมากขึ้น เช่น การออกรสชาติเครื่องดื่มที่หลากหลายตามความชอบลูกค้า<br>\n          3. <strong>Ecosystem Logic:</strong> สร้างคุณค่าร่วมกันระหว่างลูกค้า พันธมิตร และ AI เช่น สมาร์ทโฟนที่มีนักพัฒนาภายนอกสร้างแอปฯ และมีผู้ใช้ช่วยรีวิวสร้างระบบนิเวศร่วมกัน</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Factory Logic focuses on mass-producing one standardized product for everyone. Customer Logic designs products tailored to specific customer needs. Ecosystem Logic co-creates value dynamically by connecting users, business partners, and AI technologies together.</p>"
+    },
+    {
+      "id": "c1q2",
+      "num": 2,
+      "isApplied": false,
+      "badge": "ข้อที่ 2 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "กฎการมีส่วนร่วม 1-9-90 บนโลกออนไลน์คืออะไร และนักการตลาดควรนำความรู้นี้ไปปรับใช้กับการออกแบบสินค้าและประสบการณ์อย่างไร?",
+      "q_en": "What is the 1-9-90 participation rule, and how should marketers apply it when designing products and customer experiences?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          กฎ 1-9-90 คือสัดส่วนพฤติกรรมผู้บริโภคออนไลน์ โดย <strong>1%</strong> คือผู้สร้างคอนเทนต์หลัก (Lead), <strong>9%</strong> คือผู้มีส่วนร่วม เช่น กดไลก์ แชร์ คอมเมนต์ (Engage) และอีก <strong>90%</strong> คือผู้เฝ้าดูเงียบๆ (Observe) เพื่อเปรียบเทียบและตัดสินใจซื้อ<br>\n          <strong>การนำไปใช้:</strong> สินค้าต้องมีลูกเล่นหรือดีไซน์ที่ดึงดูดให้กลุ่ม 1% และ 9% อยากถ่ายรูปไปรีวิวและบอกต่อ (เช่น แพ็กเกจสวยหรือมีกิมมิก) ในขณะเดียวกันต้องมีข้อมูลที่ชัดเจนและน่าเชื่อถือ (Proof) เพื่อให้กลุ่ม 90% ที่แอบส่องอยู่มั่นใจและกดซื้อ</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> In online communities, 1% lead by creating content, 9% engage by sharing/reviewing, and 90% observe silently before buying. Marketers must design \"share-worthy\" elements to motivate the active 10%, while ensuring strong, verifiable reviews and product proof to convince the silent 90%.</p>"
+    },
+    {
+      "id": "c1q3",
+      "num": 3,
+      "isApplied": true,
+      "badge": "ข้อที่ 3 • โจทย์ประยุกต์ (Applied Case Study)",
+      "q_th": "สมมติว่าคุณต้องการเปิดตัว \"แบรนด์ยาดมสมุนไพรไทย\" เจาะกลุ่มคนรุ่นใหม่วัยทำงาน (Gen Z / Gen Y) จงประยุกต์ใช้หลักการ <strong>(1) ขจัด Friction</strong>, <strong>(2) ประสาทสัมผัส (Sensory)</strong> และ <strong>(3) กลยุทธ์ Say less, prove more</strong> เพื่อออกแบบสินค้านี้",
+      "q_en": "Suppose you are launching a modern \"Thai Herbal Inhaler\" brand targeting young office workers. Apply (1) Removing Friction, (2) Sensory Design, and (3) \"Say less, prove more\" to design this product.",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          1. <strong>ขจัด Friction:</strong> ยาดมแบบเดิมฝาหลุดหายง่ายและดีไซน์ดูสูงวัย จึงออกแบบเป็นหลอดฝาพับเปิด-ปิดด้วยมือเดียว (Flip-cap) มีสายคล้องกระเป๋าหรือติดเคสมือถือได้ ไม่หายง่าย<br>\n          2. <strong>Sensory Design:</strong> <em>รูป:</em> ใช้สีพาสเทลหรือมินิมอลเหมือนเครื่องประดับ <em>กลิ่น:</em> ผสมกลิ่นอโรมาสมัยใหม่ เช่น ยูคาลิปตัสผสมเปปเปอร์มินต์และเลมอนให้สดชื่นไม่ฉุน <em>สัมผัส:</em> ผิวสัมผัสแมตต์จับถนัดมือ<br>\n          3. <strong>Say less, prove more:</strong> แทนที่จะโฆษณาว่า \"หอมสดชื่นที่สุด\" ให้ส่งสินค้าให้กลุ่มพนักงานออฟฟิศและครีเอเตอร์ทดลองใช้จริงหน้าคอมพิวเตอร์เพื่อเก็บรีวิววิดีโอสั้น และแสดงส่วนผสมสมุนไพรแท้ 100% ที่ตรวจสอบได้บนบรรจุภัณฑ์</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> (1) Remove Friction: Replace easily lost screw caps with a one-handed flip-cap and keychain strap, modernizing the look so young workers aren't shy to use it in public. (2) Sensory: Use pastel minimalist packaging (Look), matte grip texture (Touch), and refreshing citrus-mint herbal blends (Smell). (3) Say less, prove more: Let real office workers test and post honest reactions rather than making exaggerated claims.</p>"
+    },
+    {
+      "id": "c1q4",
+      "num": 4,
+      "isApplied": false,
+      "badge": "ข้อที่ 4 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "จงอธิบายมิติทั้ง 4 ของ \"ผลิตภัณฑ์ยุคใหม่\" (Core benefit, Experience, Meaning, System) โดยยกตัวอย่างสินค้าใกล้ตัว 1 ชนิดมาอธิบายให้ครบทั้ง 4 มิติ",
+      "q_en": "Explain the 4 dimensions of a modern product (Core benefit, Experience, Meaning, System) using one everyday product as an example.",
+      "ans_html": "<p><strong>แนวคำตอบ (TH) — ตัวอย่าง: แก้วเก็บความเย็น (เช่น Stanley / Yeti):</strong><br>\n          1. <strong>Core benefit:</strong> เก็บอุณหภูมิเครื่องดื่มให้เย็นหรือร้อนได้นานตลอดวัน<br>\n          2. <strong>Experience:</strong> ฝาปิดสนิทน้ำไม่หก จับถนัดมือ ใส่ช่องวางแก้วในรถได้พอดี ดื่มง่าย<br>\n          3. <strong>Meaning:</strong> สะท้อนภาพลักษณ์คนรักสุขภาพ ใส่ใจสิ่งแวดล้อม (ลดแก้วพลาสติก) หรือแฟชั่นไลฟ์สไตล์<br>\n          4. <strong>System:</strong> มีอะไหล่ฝาและหลอดขายแยก มีบริการรับประกัน และมีชุมชนคนสะสมสีลิมิเต็ด</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN) — Example: Insulated Tumbler:</strong> (1) Core benefit: Keeps drinks cold/hot for hours. (2) Experience: Spill-proof lid, ergonomic handle, fits car cup holders. (3) Meaning: Reflects eco-consciousness and trendy lifestyle. (4) System: Replaceable lids/straws, warranty, and collector communities.</p>"
+    },
+    {
+      "id": "c1q5",
+      "num": 5,
+      "isApplied": false,
+      "badge": "ข้อที่ 5 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "เหตุใดนักพัฒนาผลิตภัณฑ์ยุคใหม่จึงต้องเปลี่ยนคำถามตั้งต้นจาก \"เราทำอะไรได้บ้าง? (What can we make?)\" มาเป็น \"เราช่วยขจัดปัญหา/ความยุ่งยากอะไรให้ลูกค้าได้บ้าง? (What problem/friction can we remove?)\"",
+      "q_en": "Why must modern product developers shift their starting question from \"What can we make?\" to \"What problem/friction can we remove?\"",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          เพราะการคิดจากสิ่งที่บริษัททำได้ (เอาเทคโนโลยีหรือฟีเจอร์เป็นตัวตั้ง) มักทำให้สร้างสินค้าที่ลูกค้าไม่ได้ต้องการจริงหรือใช้งานยุ่งยากเกินไป ในขณะที่การเริ่มจาก <strong>Friction</strong> (ความติดขัดที่ลูกค้าเจอในชีวิตจริง) จะช่วยให้แก้ปัญหาได้ตรงจุด สร้างความแตกต่างจากคู่แข่ง และทำให้ลูกค้าตัดสินใจเปลี่ยนมาใช้สินค้าเราได้ง่ายขึ้น</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Starting with \"what we can make\" often leads to feature-bloated products nobody needs. Starting with \"what friction we can remove\" solves real customer pain points, creates immediate practical value, and lowers barriers to adoption.</p>"
+    },
+    {
+      "id": "c1q6",
+      "num": 6,
+      "isApplied": false,
+      "badge": "ข้อที่ 6 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "กระบวนการ Co-creation (การร่วมสร้างสรรค์กับตลาด) 5 ขั้นตอน (Listen -> Build -> Test -> Improve -> Launch) มีความสำคัญอย่างไร และช่วยให้ธุรกิจลดความเสี่ยงได้อย่างไร?",
+      "q_en": "How does the 5-step Co-creation process (Listen -> Build -> Test -> Improve -> Launch) work, and how does it reduce business risk?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          เป็นกระบวนการดึงลูกค้ามาเป็น \"คู่คิด\" ตั้งแต่ต้น โดยเริ่มจาก <strong>ฟัง</strong> ปัญหา -> <strong>สร้าง</strong> ตัวต้นแบบอย่างรวดเร็ว -> <strong>ทดสอบ</strong> ให้ลูกค้าลองใช้จริง -> <strong>ปรับปรุง</strong> ตามคำติชม -> แล้วจึง <strong>เปิดตัว</strong> พร้อมหลักฐานความสำเร็จ<br>\n          <strong>การลดความเสี่ยง:</strong> ช่วยให้บริษัทไม่ต้องทุ่มงบมหาศาลผลิตสินค้าล็อตใหญ่ที่ขายไม่ออก เพราะสินค้าได้รับการพิสูจน์และปรับแก้จากผู้ใช้จริงก่อนวางขายเต็มรูปแบบแล้ว</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Treating customers as learning partners—listening to struggles, building quick prototypes, testing, iterating, and launching with proof—prevents costly full-scale failures by validating market demand early.</p>"
+    },
+    {
+      "id": "c1q7",
+      "num": 7,
+      "isApplied": false,
+      "badge": "ข้อที่ 7 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "ในยุคที่ AI สามารถช่วยคิดไอเดียและสร้างต้นแบบ (Prototype) ได้อย่างรวดเร็ว เหตุใด \"Product Sense (สัญชาตญาณนักพัฒนาผลิตภัณฑ์)\" ของมนุษย์จึงยังคงมีค่ามากกว่าเดิม?",
+      "q_en": "In an era where AI speeds up ideation and prototyping, why does human \"Product Sense\" become even more valuable?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          เพราะ AI เก่งเรื่องการประมวลผลและสร้างตัวเลือกจำนวนมากให้เร็วขึ้น แต่ AI ไม่มีความรู้สึกนึกคิดแบบมนุษย์ จึงไม่สามารถเข้าใจบริบทอารมณ์ที่ซับซ้อน (Empathy) ตัดสินใจเลือกสิ่งที่สำคัญที่สุด (Judgment) อ่านสัญญาณอ่อนๆ ของตลาด (Weak signals) หรือรับผิดชอบต่อความเชื่อใจของลูกค้าแทนมนุษย์ได้</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> AI accelerates execution and generates variations, but it lacks human empathy, contextual judgment, and the ability to read subtle market signals or protect brand trust.</p>"
+    },
+    {
+      "id": "c1q8",
+      "num": 8,
+      "isApplied": true,
+      "badge": "ข้อที่ 8 • โจทย์ประยุกต์ (Applied Case Study)",
+      "q_th": "จากกรณีศึกษา <strong>SOURI Fat-a-ron</strong> ที่ใช้กลยุทธ์ <em>Category Creation through Form Factor</em> (ตั้งชื่อใหม่, ปรับขนาดให้กินซ้ำง่าย, สร้างระบบครัวกลาง) หากคุณทำธุรกิจ <strong>\"ขนมไทยโบราณ (เช่น ขนมชั้น หรือ ทองหยิบ)\"</strong> คุณจะใช้หลักการนี้สร้างหมวดหมู่สินค้าใหม่ให้คนรุ่นใหม่ซื้อกินทุกวันได้อย่างไร?",
+      "q_en": "Inspired by SOURI Fat-a-ron's \"Category Creation through Form Factor,\" how would you reinvent traditional Thai desserts (e.g., Khanom Chan) so young consumers eat them daily?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          1. <strong>ตั้งชื่อใหม่ (Name it differently):</strong> ตั้งชื่อให้ดูทันสมัยและแยกออกจากภาพจำขนมงานบุญ เช่น \"Layer Bites\" หรือ \"Thai chewy cubes\"<br>\n          2. <strong>ปรับขนาดและรสชาติให้กินซ้ำง่าย (Make it easier to repeat):</strong> ลดความหวานลง 50% ทำเป็นขนาดพอดีคำ (Bite-size) เสียบไม้หรือใส่ถ้วยพกพากินระหว่างทำงานได้มือไม่เลอะ และเพิ่มรสชาติสมัยใหม่ เช่น ชาเขียวมัทฉะ โกโก้ หรือชาไทย<br>\n          3. <strong>สร้างระบบ (Build a system):</strong> ใช้ครัวกลางควบคุมความนุ่มหนึบให้ได้มาตรฐานเดียวกันทุกสาขา และรับทำ OEM/จัดเบรกประชุม</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> (1) Rename it (e.g., \"Chewy Layer Bites\") to detach it from formal ceremonies. (2) Reduce sugar, offer bite-sized mess-free cups with modern flavors (matcha, Thai tea) for easy sampling. (3) Build a central kitchen system for consistent quality and B2B catering.</p>"
+    },
+    {
+      "id": "c1q9",
+      "num": 9,
+      "isApplied": true,
+      "badge": "ข้อที่ 9 • โจทย์ประยุกต์ (Applied Case Study)",
+      "q_th": "คุณเปิดแบรนด์ <strong>\"รองเท้าวิ่งสำหรับมือใหม่\"</strong> จงออกแบบแนวทางสร้าง <strong>Community (ชุมชนผู้ใช้งาน)</strong> ที่ช่วยเปลี่ยนลูกค้าให้กลายเป็นผู้สนับสนุนแบรนด์ (Advocates) และลดการพึ่งพาโฆษณาแบบเสียเงิน",
+      "q_en": "You run a \"Running Shoes for Beginners\" brand. Design a Community strategy that turns buyers into Brand Advocates and reduces paid ad dependence.",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          • <strong>สร้างกิจวัตรร่วมกัน (Rituals):</strong> จัดคลับวิ่งระยะสั้น 3-5 กม. ทุกเช้าวันเสาร์ในสวนสาธารณะสำหรับมือใหม่ที่กลัววิ่งตามคนเก่งไม่ทัน เน้นวิ่งไปคุยไป ไม่เน้นความเร็ว<br>\n          • <strong>พื้นที่แลกเปลี่ยนออนไลน์:</strong> สร้างกลุ่มปิดบน Strava หรือ Facebook ให้สมาชิกแชร์สถิติการวิ่งครั้งแรก แลกเปลี่ยนวิธีป้องกันอาการบาดเจ็บ และให้โค้ชช่วยตอบคำถาม<br>\n          • <strong>ผลลัพธ์:</strong> เมื่อลูกค้าวิ่งจบ 5 กม. แรกได้สำเร็จกับคลับของเรา พวกเขาจะผูกพันและภูมิใจจนโพสต์รีวิวรองเท้าและชวนเพื่อนมาเข้าคลับต่อเองโดยไม่ต้องยิงแอด</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Host non-intimidating Saturday 3K \"Slow-Run Clubs\" for beginners and an online Strava/Facebook group to celebrate first milestones. Sharing these habits and achievements turns users into proud advocates who organically invite friends.</p>"
+    },
+    {
+      "id": "c1q10",
+      "num": 10,
+      "isApplied": true,
+      "badge": "ข้อที่ 10 • โจทย์ประยุกต์ (Applied Case Study)",
+      "q_th": "จงออกแบบแคมเปญ <strong>Brand Collaboration</strong> ระหว่าง <strong>\"แบรนด์แอปพลิเคชันฝึกสมาธิ/การนอนหลับ\"</strong> กับ <strong>\"แบรนด์ชุดนอนหรือเครื่องนอน\"</strong> โดยอธิบายว่าความร่วมมือนี้ช่วยอุดช่องว่าง (Gap) และสร้างคุณค่าที่แท้จริงให้ลูกค้าอย่างไร (ไม่ใช่แค่แปะ 2 โลโก้)",
+      "q_en": "Design a Brand Collaboration between a \"Sleep/Meditation App\" and a \"Pajama/Bedding Brand.\" Explain what market gap it solves and how it creates real customer value beyond just two logos.",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          • <strong>ช่องว่างที่แก้ได้ (The Gap):</strong> แอปฯ ฝึกการนอนช่วยผ่อนคลายจิตใจและเสียง แต่ขาดสัมผัสทางกายภาพ ส่วนแบรนด์ชุดนอนให้ความสบายทางกาย แต่แก้ปัญหาคนนอนไม่หลับเพราะความเครียดไม่ได้<br>\n          • <strong>การออกแบบคุณค่าร่วมกัน:</strong> ออกชุดนอนรุ่นพิเศษทอด้วยผ้าเย็นสบายผิว พร้อมป้ายแท็ก NFC/QR Code ที่แขนเสื้อ เมื่อสแกนก่อนนอนจะปลดล็อกเสียงนิทานกล่อมนอนและคลื่นเสียงบำบัด (Soundscape) สูตรเฉพาะในแอปฯ ฟรี 30 วัน<br>\n          • <strong>ผลลัพธ์:</strong> ลูกค้าได้โซลูชันการนอนหลับครบวงจรทั้งกายและใจ และทั้งสองแบรนด์ได้แลกเปลี่ยนฐานลูกค้ากลุ่มคนรักสุขภาพร่วมกัน</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Gap solved: The app calms the mind, while bedding comforts the body. Together, they launch cooling pajamas with a scannable NFC cuff tag that unlocks exclusive bedtime soundscapes in the app—delivering a holistic physical-and-mental sleep ritual.</p>"
+    }
+  ],
+  "ch2": [
+    {
+      "id": "c2q1",
+      "num": 1,
+      "isApplied": false,
+      "badge": "ข้อที่ 1 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "กลยุทธ์แบบ Multichannel แตกต่างจาก Omnichannel อย่างไร? จงอธิบายให้เห็นภาพชัดเจน",
+      "q_en": "How does a Multichannel strategy differ from an Omnichannel strategy? Explain clearly.",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          <strong>Multichannel</strong> คือการที่แบรนด์มีช่องทางขายหลายช่องทาง (เช่น มีทั้งหน้าร้าน เว็บไซต์ และเพจเฟซบุ๊ก) แต่แต่ละช่องทางทำงานแยกส่วนกัน ข้อมูลไม่เชื่อมถึงกัน เช่น ซื้อออนไลน์แล้วเอาไปเปลี่ยนที่หน้าร้านไม่ได้<br>\n          <strong>Omnichannel</strong> คือการเชื่อมทุกช่องทางเข้าด้วยกันอย่างไร้รอยต่อ โดยมีลูกค้าเป็นศูนย์กลาง เช่น ลูกค้าเช็กสต็อกสินค้าบนแอปฯ กดสั่งซื้อออนไลน์ แล้วเดินไปรับของที่สาขาใกล้บ้าน (Click & Collect) พร้อมสะสมแต้มเข้าบัญชีเดียวกันได้ทันที</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Multichannel means operating across multiple independent channels that do not share data, resulting in disconnected experiences. Omnichannel integrates all physical and digital touchpoints seamlessly so customers can switch between them effortlessly (e.g., buying online and returning in-store with unified loyalty points).</p>"
+    },
+    {
+      "id": "c2q2",
+      "num": 2,
+      "isApplied": false,
+      "badge": "ข้อที่ 2 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "การเปลี่ยนผ่านจาก Traditional Value Chain มาสู่ Digital Experience Chain ส่งผลดีต่อธุรกิจและลูกค้าอย่างไร? ยกตัวอย่างเทคโนโลยีที่เข้ามาช่วย",
+      "q_en": "How does shifting from a Traditional Value Chain to a Digital Experience Chain benefit both businesses and customers? Give examples of enabling technologies.",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          Value Chain แบบเดิมเน้นแค่การส่งมอบสินค้าให้ถึงมือผู้ซื้อ แต่ Experience Chain ยุคดิจิทัลเอาประสบการณ์และความมั่นใจของลูกค้าเป็นตัวตั้ง ทำให้ธุรกิจลดต้นทุน ตรวจสอบสถานะได้เรียลไทม์ และสร้างความเชื่อใจให้ลูกค้าได้สูงขึ้น<br>\n          <strong>ตัวอย่างเทคโนโลยี:</strong> <strong>Blockchain</strong> (เช่น IBM Food Trust) ที่ให้ลูกค้าสแกนดูแหล่งที่มาของอาหารทะเลสดได้ว่าจับมาจากที่ไหนเมื่อไหร่ หรือ <strong>Supply Chain Control Tower</strong> ที่ช่วยติดตามการขนส่งและแจ้งเตือนลูกค้าได้แม่นยำ</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> While traditional value chains focus merely on moving goods, digital experience chains put customer satisfaction and trust at every touchpoint. Technologies like Blockchain (e.g., IBM Food Trust) provide end-to-end transparency on food origins, while Control Towers enable real-time tracking and faster delivery.</p>"
+    },
+    {
+      "id": "c2q3",
+      "num": 3,
+      "isApplied": true,
+      "badge": "ข้อที่ 3 • โจทย์ประยุกต์ (Applied Case Study)",
+      "q_th": "ร้านขายเสื้อผ้าแฟชั่นแบรนด์ไทยแห่งหนึ่งพึ่งพาการขายผ่านแพลตฟอร์ม E-Commerce (เช่น Shopee/Lazada) เพียงอย่างเดียว จนประสบปัญหาโดนหักค่าธรรมเนียมสูง (แพลตฟอร์มมีอำนาจต่อรองสูง) และลูกค้าไม่จดจำแบรนด์ หากคุณเป็นที่ปรึกษา คุณจะวางกลยุทธ์ช่องทางการตลาดแบบ <strong>D2C</strong> ผสมผสานกับ <strong>Omnichannel</strong> และ <strong>Gamification</strong> เพื่อแก้ปัญหานี้อย่างไร?",
+      "q_en": "A Thai fashion brand relies solely on third-party e-commerce marketplaces, suffering from high commission fees (high platform bargaining power) and low brand recall. As a consultant, how would you combine D2C, Omnichannel, and Gamification to solve this?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          1. <strong>สร้างช่องทาง D2C ของตัวเอง:</strong> เปิดเว็บไซต์หรือ LINE Official Account ของแบรนด์เพื่อขายคอลเลกชันพิเศษ (Exclusive Items) ที่มีเฉพาะช่องทางของแบรนด์ ลดการพึ่งพาแพลตฟอร์มคนกลางและเก็บข้อมูลลูกค้า (First-party data) ได้เอง<br>\n          2. <strong>เชื่อม Omnichannel:</strong> เปิด Pop-up Store หรือหน้าร้านขนาดเล็กให้ลูกค้ามาลองไซส์จริงและสัมผัสเนื้อผ้า (แก้ Pain point เรื่องไซส์เสื้อผ้า) โดยสแกน QR Code ที่ป้ายเสื้อเพื่อสั่งซื้อออนไลน์ส่งตรงถึงบ้านได้ทันที<br>\n          3. <strong>ใช้ Gamification:</strong> สร้างระบบสะสมแต้มใน LINE OA เช่น เช็กอินเมื่อมาหน้าร้าน หรือแชร์ลุคการแต่งตัว (OOTD) เพื่อรับส่วนลดหรือปลดล็อกสิทธิ์ซื้อสินค้ารุ่นลิมิเต็ด ทำให้ลูกค้าผูกพันกับแบรนด์โดยตรง</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> (1) Build a D2C channel (brand website/LINE OA) offering exclusive collections to reduce marketplace fees and own customer data. (2) Integrate Omnichannel via pop-up stores where shoppers can try on clothes and scan QR codes for home delivery. (3) Add Gamification (check-in points, outfit-sharing rewards) on the brand's own platform to drive repeat direct purchases.</p>"
+    },
+    {
+      "id": "c2q4",
+      "num": 4,
+      "isApplied": false,
+      "badge": "ข้อที่ 4 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "จงอธิบายความแตกต่างระหว่าง <strong>Globalization of Markets (โลกาภิวัตน์ด้านตลาด)</strong> และ <strong>Globalization of Production (โลกาภิวัตน์ด้านการผลิต)</strong> พร้อมยกตัวอย่างประกอบ",
+      "q_en": "Explain the difference between Globalization of Markets and Globalization of Production, with examples.",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          • <strong>Globalization of Markets:</strong> คือการที่ตลาดในประเทศต่างๆ หลอมรวมกันเป็นตลาดโลกขนาดใหญ่ ผู้บริโภคมีรสนิยมคล้ายกัน (Global Norm) ทำให้แบรนด์ขายสินค้ามาตรฐานเดียวกันได้ทั่วโลก เช่น <em>Coca-Cola หรือ McDonald's</em> (แม้จะมีการปรับเมนูบางส่วนให้เข้ากับท้องถิ่น)<br>\n          • <strong>Globalization of Production:</strong> คือการกระจายฐานการผลิตหรือจัดหาวัตถุดิบและบริการจากประเทศต่างๆ ทั่วโลก เพื่อใช้ประโยชน์จากต้นทุนที่ถูกกว่าหรือความเชี่ยวชาญเฉพาะด้าน เช่น <em>Apple</em> ออกแบบในสหรัฐฯ ผลิตชิปในไต้หวัน และประกอบเครื่องในจีน/อินเดีย</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Globalization of Markets merges national markets into one global consumer base with shared norms (e.g., Coca-Cola). Globalization of Production sources manufacturing and services globally to optimize cost and quality (e.g., designing in the US, manufacturing components across Asia).</p>"
+    },
+    {
+      "id": "c2q5",
+      "num": 5,
+      "isApplied": false,
+      "badge": "ข้อที่ 5 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "ปัจจัยขับเคลื่อนหลัก 2 ประการที่ทำให้เกิดโลกาภิวัตน์ (Drivers of Globalization) คืออะไร และเทคโนโลยีการขนส่งกับเทคโนโลยีการสื่อสารเข้ามาเปลี่ยนช่องทางการตลาดอย่างไร?",
+      "q_en": "What are the two main drivers of globalization, and how have transportation and communication technologies transformed marketing channels?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          1. <strong>การลดลงของกำแพงทางการค้าและการลงทุน:</strong> เช่น ข้อตกลง WTO และเขตการค้าเสรี (FTA) ทำให้ส่งสินค้าข้ามประเทศได้ง่ายและภาษีถูกลง<br>\n          2. <strong>ความก้าวหน้าทางเทคโนโลยี:</strong> เทคโนโลยีการสื่อสาร (อินเทอร์เน็ต/มือถือ) ทำให้ลูกค้าสั่งซื้อสินค้าจากต่างประเทศได้ทันทีเพียงปลายนิ้ว ส่วนเทคโนโลยีการขนส่ง (เรือคอนเทนเนอร์ขนาดใหญ่ เครื่องบินคาร์โก้) ทำให้ขนส่งสินค้าปริมาณมากได้รวดเร็วขึ้นและต้นทุนต่อชิ้นถูกลง</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> (1) Declining trade/investment barriers (WTO, FTAs) and (2) Technological changes. Communication tech enables instant cross-border e-commerce, while modern transportation provides higher capacity, faster delivery, and lower shipping costs.</p>"
+    },
+    {
+      "id": "c2q6",
+      "num": 6,
+      "isApplied": false,
+      "badge": "ข้อที่ 6 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "โครงสร้างห่วงโซ่อุปทานแบบหลายระดับ (Tier 1, Tier 2, Tier 3 Suppliers และ Focal Company) หมายถึงอะไร และเหตุใดบริษัทศูนย์กลาง (Focal Company) จึงต้องมองให้เห็นตลอดทั้งสาย?",
+      "q_en": "What is a multi-tier supply chain (Tier 1–3 Suppliers and Focal Company), and why does the focal company need end-to-end visibility?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          <strong>Focal Company</strong> คือบริษัทเจ้าของแบรนด์หลัก โดย <strong>Tier 1</strong> คือผู้ผลิตชิ้นส่วนที่ส่งตรงให้บริษัท, <strong>Tier 2</strong> คือผู้ส่งวัตถุดิบให้ Tier 1 และ <strong>Tier 3</strong> คือต้นน้ำสุด (เช่น เหมืองแร่ ฟาร์มเกษตร)<br>\n          <strong>ความสำคัญของการมองเห็นทั้งสาย (Visibility):</strong> หากเกิดปัญหาที่ต้นน้ำ (เช่น วัตถุดิบขาดแคลน หรือการใช้แรงงานผิดกฎหมายใน Tier 3) จะส่งผลกระทบลูกโซ่ทำให้สายการผลิตหยุดชะงักและทำลายชื่อเสียงของแบรนด์หลักทันที</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> The Focal Company sits at the center, supplied directly by Tier 1, who rely on Tier 2 and raw-material Tier 3 suppliers. End-to-end visibility prevents supply bottlenecks and protects the brand from upstream ethical or quality scandals.</p>"
+    },
+    {
+      "id": "c2q7",
+      "num": 7,
+      "isApplied": false,
+      "badge": "ข้อที่ 7 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "เหตุใดร้านค้าที่มีหน้าร้านจริง (Brick-and-Mortar) จึงยังไม่ตายในยุคอีคอมเมิร์ซ และมีบทบาทสำคัญอย่างไรในการสร้างคุณค่าร่วมกับช่องทางออนไลน์?",
+      "q_en": "Why are Brick-and-Mortar stores still relevant in the e-commerce era, and how do they complement online channels?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          เพราะหน้าร้านจริงให้ <strong>ประสบการณ์ที่จับต้องได้ (Tangible & Sensory experience)</strong> เช่น การได้ลองสวมใส่ สัมผัสเนื้อผ้า ดมกลิ่น และพูดคุยขอคำแนะนำจากพนักงาน ซึ่งช่วยสร้างความเชื่อใจได้สูงกว่าหน้าจอ 2 มิติ เมื่อผสานกับออนไลน์ที่สะดวกสบายจะช่วยให้แบรนด์เข้าถึงลูกค้าได้ครบทุกกลุ่มและปิดการขายได้ง่ายขึ้น</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Brick-and-mortar stores deliver tangible, multisensory experiences and human-to-human trust that 2D screens cannot replicate, complementing the convenience and broad selection of online channels.</p>"
+    },
+    {
+      "id": "c2q8",
+      "num": 8,
+      "isApplied": true,
+      "badge": "ข้อที่ 8 • โจทย์ประยุกต์ (Applied Case Study)",
+      "q_th": "คุณเป็นผู้ส่งออก <strong>\"ผลไม้อบแห้งและสมุนไพรไทยออร์แกนิก\"</strong> ไปยังตลาดยุโรป ซึ่งผู้บริโภคกังวลเรื่องสารเคมีตกค้างและการเอาเปรียบเกษตรกร จงประยุกต์ใช้แนวคิด <strong>Digital Experience Chain</strong> และเทคโนโลยี <strong>Blockchain / QR Code</strong> เพื่อสร้างความเชื่อมั่นให้ลูกค้าต่างชาติ",
+      "q_en": "You export \"Organic Thai Dried Fruits & Herbs\" to Europe, where buyers worry about pesticide residues and fair trade. Apply the Digital Experience Chain and Blockchain/QR Code tech to build trust.",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          • <strong>บันทึกข้อมูลบน Blockchain ตั้งแต่ต้นน้ำ:</strong> บันทึกวันที่เก็บเกี่ยว ผลตรวจดินและสารตกค้าง รวมถึงราคารับซื้อที่ยุติธรรมจากสวนเกษตรกรในไทยลงในระบบ Blockchain ที่แก้ไขข้อมูลย้อนหลังไม่ได้<br>\n          • <strong>สร้างประสบการณ์บนบรรจุภัณฑ์:</strong> พิมพ์ QR Code บนซองขนม เมื่อลูกค้าชาวยุโรปสแกนจะเห็นเรื่องราวและรูปถ่ายของเกษตรกรผู้ปลูก วันที่อบแห้ง และใบรับรองออร์แกนิกแบบเรียลไทม์<br>\n          • <strong>ผลลัพธ์:</strong> เปลี่ยนจากแค่ซองผลไม้อบแห้งธรรมดา ให้กลายเป็นประสบการณ์ที่โปร่งใสและน่าเชื่อถือ ยอมจ่ายในราคาที่สูงขึ้น</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Record harvest dates, lab pesticide tests, and fair-trade farm payments on an immutable Blockchain. Print a QR code on every pouch so European shoppers can scan and trace the exact Thai farm and farmer story—turning transparency into brand trust.</p>"
+    },
+    {
+      "id": "c2q9",
+      "num": 9,
+      "isApplied": true,
+      "badge": "ข้อที่ 9 • โจทย์ประยุกต์ (Applied Case Study)",
+      "q_th": "จากกรณีศึกษาคลังสินค้าอัตโนมัติของ <strong>Ocado</strong> ที่ใช้หุ่นยนต์และ AI จัดการคำสั่งซื้อ 50,000 ออเดอร์ได้ใน 5 นาที หากคุณบริหารธุรกิจ <strong>\"ซูเปอร์มาร์เก็ตออนไลน์ส่งด่วนภายใน 30 นาที (Quick Commerce)\"</strong> ในกรุงเทพฯ คุณจะนำเทคโนโลยีและระบบโลจิสติกส์ใดมาใช้เพื่อลดต้นทุนและส่งของให้ทันเวลา?",
+      "q_en": "Inspired by Ocado's automated warehouses, if you manage a \"30-minute Quick Commerce Grocery\" service in Bangkok, what logistics and tech strategies would you use to cut costs and ensure fast delivery?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          1. <strong>ตั้งจุดกระจายสินค้าย่อย (Micro-fulfillment / Dark Stores):</strong> กระจายคลังสินค้าขนาดเล็กตามย่านชุมชนสำคัญในกรุงเทพฯ เพื่อให้อยู่ใกล้ลูกค้าที่สุด ลดระยะทางขนส่ง<br>\n          2. <strong>ใช้ AI คาดการณ์ความต้องการ (Predictive Analytics):</strong> วิเคราะห์ข้อมูลการสั่งซื้อในแต่ละพื้นที่และช่วงเวลา (เช่น วันฝนตกหรือเย็นวันศุกร์) เพื่อเตรียมสต็อกสินค้าขายดีไว้ล่วงหน้าและจัดวางของขายดีให้อยู่ใกล้จุดแพ็กที่สุด<br>\n          3. <strong>ระบบจัดเส้นทางอัจฉริยะ (Route Optimization):</strong> ใช้ AI คำนวณเส้นทางเลี่ยงรถติดให้ไรเดอร์ส่งสินค้าหลายออเดอร์ในรอบเดียวได้แม่นยำ</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> (1) Set up neighborhood Dark Stores close to residential hubs. (2) Use AI demand forecasting to pre-stock high-velocity items before peak hours/rain. (3) Deploy AI route optimization to bypass Bangkok traffic and batch nearby deliveries.</p>"
+    },
+    {
+      "id": "c2q10",
+      "num": 10,
+      "isApplied": true,
+      "badge": "ข้อที่ 10 • โจทย์ประยุกต์ (Applied Case Study)",
+      "q_th": "ผู้ประกอบการขายเครื่องใช้ไฟฟ้าขนาดเล็กบนแพลตฟอร์มออนไลน์พบปัญหา <strong>\"Window Shopping\"</strong> (ลูกค้ากดดูสินค้าและใส่ตะกร้าไว้เยอะมาก แต่ไม่ยอมกดจ่ายเงิน) จงวิเคราะห์สาเหตุและเสนอแนวทางแก้ปัญหาโดยใช้เครื่องมือช่องทางการตลาด",
+      "q_en": "An online small-appliance seller faces heavy \"Window Shopping\" (high views and cart additions, but low checkout conversion). Diagnose why and propose channel solutions.",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          • <strong>สาเหตุ:</strong> ลูกค้าอาจลังเลเรื่องการใช้งานจริง ขนาดสินค้า การรับประกัน หรือรอเปรียบเทียบโปรโมชันกับร้านอื่น<br>\n          • <strong>แนวทางแก้ไข:</strong><br>\n            1. <em>เพิ่มปฏิสัมพันธ์แบบเรียลไทม์:</em> ใช้ <strong>Live Streaming</strong> สาธิตการใช้งานจริงและตอบคำถามสดๆ พร้อมแจกโค้ดส่วนลดเฉพาะในไลฟ์เพื่อเร่งการตัดสินใจ<br>\n            2. <em>ใช้ Retargeting & Chat Automation:</em> ส่งข้อความแจ้งเตือนอัตโนมัติพร้อมคูปองส่งฟรีให้คนที่ทิ้งสินค้าไว้ในตะกร้าเกิน 24 ชั่วโมง<br>\n            3. <em>เสริมความมั่นใจเรื่องบริการหลังการขาย:</em> ระบุเงื่อนไขการรับประกันเปลี่ยนเครื่องใหม่ทันทีหากมีปัญหาให้เห็นชัดเจนในหน้าสินค้า</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Shoppers hesitate due to uncertainty over real performance or warranty. Solutions: (1) Host Live Streams demonstrating the appliance with time-limited live vouchers. (2) Send automated retargeting reminders with free-shipping incentives for abandoned carts. (3) Highlight hassle-free warranty/replacement guarantees.</p>"
+    }
+  ],
+  "ch3": [
+    {
+      "id": "c3q1",
+      "num": 1,
+      "isApplied": false,
+      "badge": "ข้อที่ 1 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "จงอธิบายความแตกต่างระหว่าง <strong>Freemium Pricing</strong> และ <strong>Penetration Pricing</strong> พร้อมยกตัวอย่างธุรกิจที่ใช้กลยุทธ์แต่ละแบบ",
+      "q_en": "Explain the difference between Freemium Pricing and Penetration Pricing, and provide a business example for each.",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          <strong>Freemium Pricing</strong> คือการแบ่งระดับบริการออกเป็น 2 ส่วน คือให้ใช้ฟีเจอร์พื้นฐาน \"ฟรีตลอดไป\" แต่ถ้าต้องการฟีเจอร์ขั้นสูงหรือไม่มีโฆษณาต้องจ่ายเงินอัปเกรด ตัวอย่างเช่น <em>Spotify, Canva หรือ Zoom</em><br>\n          <strong>Penetration Pricing</strong> คือการตั้งราคาสินค้าหรือบริการทั้งหมดให้ \"ต่ำกว่าราคาตลาดในช่วงเปิดตัว\" เพื่อดึงดูดลูกค้าและแย่งส่วนแบ่งตลาดให้เร็วที่สุด แล้วอาจค่อยๆ ปรับราคาขึ้นในภายหลัง ตัวอย่างเช่น <em>ค่ายมือถือหรือแอปฯ ส่งอาหารหน้าใหม่ที่อัดโปรโมชันราคาถูกช่วงแรก</em></p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Freemium offers basic features permanently for free while charging for advanced premium tiers (e.g., Spotify, Canva). Penetration Pricing sets a low introductory price across the offering to rapidly capture market share upon launch (e.g., new telecom or food delivery entrants).</p>"
+    },
+    {
+      "id": "c3q2",
+      "num": 2,
+      "isApplied": false,
+      "badge": "ข้อที่ 2 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "ทำไมกลยุทธ์ Disruptive Pricing จึงมักเผชิญกับความเสี่ยงเรื่อง \"Price Wars (สงครามราคา)\" และ \"Customer Backlash (กระแสตีกลับจากลูกค้า)\"?",
+      "q_en": "Why do Disruptive Pricing strategies often face the risks of \"Price Wars\" and \"Customer Backlash\"?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          1. <strong>Price Wars:</strong> เมื่อแบรนด์ใหม่เข้ามาตัดราคาหรือตั้งราคาต่ำเพื่อแย่งลูกค้า เจ้าตลาดเดิมมักจะลดราคาสู้เพื่อรักษาฐานลูกค้า ทำให้เกิดการหั่นราคาแข่งกันจนกำไรลดลงทั้งอุตสาหกรรม<br>\n          2. <strong>Customer Backlash:</strong> เมื่อลูกค้าเคยชินกับราคาเริ่มต้นที่ถูกมาก (หรือการใช้ฟรี) หากบริษัทแบกรับต้นทุนไม่ไหวและตัดสินใจขึ้นราคาแรงๆ หรือลดสิทธิประโยชน์ลง (เช่น Netflix หรือแอปฯ เรียกรถช่วงคนเยอะ) ลูกค้าจะรู้สึกว่าไม่ยุติธรรมและออกมาต่อต้านหรือเลิกใช้บริการ</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Incumbents often retaliate against low disruptive prices by slashing their own prices, sparking destructive price wars. Meanwhile, customer backlash occurs when users feel exploited by sudden price hikes after low introductory pricing or perceived unfairness in dynamic surge pricing.</p>"
+    },
+    {
+      "id": "c3q3",
+      "num": 3,
+      "isApplied": true,
+      "badge": "ข้อที่ 3 • โจทย์ประยุกต์ (Applied Case Study)",
+      "q_th": "คุณเปิดสตูดิโอฟิตเนสและโยคะแห่งใหม่ในย่านธุรกิจที่มีคู่แข่งรายใหญ่เปิดอยู่ก่อนแล้ว จงออกแบบโครงสร้างราคาโดยประยุกต์ใช้กลยุทธ์ <strong>Freemium</strong> ผสมกับ <strong>Subscription Model</strong> หรือ <strong>Dynamic Pricing</strong> เพื่อดึงดูดลูกค้าหน้าใหม่โดยไม่ให้เกิดสงครามราคาที่ขาดทุน",
+      "q_en": "You are opening a new boutique fitness/yoga studio in a business district dominated by big gyms. Design a pricing structure combining Freemium with Subscription or Dynamic Pricing to attract customers without triggering a loss-making price war.",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          1. <strong>ใช้ Freemium ดึงคนเข้าสตูดิโอ:</strong> เปิดคลาสพื้นฐาน 30 นาทีช่วงพักเที่ยงหรือเช้าตรู่ให้ทดลองเล่น \"ฟรี\" (เช่น คลาสยืดเหยียดแก้ Office Syndrome) หรือแจกคูปองทดลองเล่นฟรี 1 ครั้ง เพื่อลดความลังเลของลูกค้าโดยไม่ต้องตัดราคาแพ็กเกจหลักแข่งกับเจ้าใหญ่<br>\n          2. <strong>ใช้ Dynamic Pricing ควบคู่กับ Subscription:</strong> ออกแพ็กเกจสมาชิก (Subscription) 2 ระดับ คือ <em>Off-Peak Membership</em> ราคาประหยัดสำหรับคนที่มาเล่นช่วงเวลาคนน้อย (10.00 - 16.00 น.) เพื่อเติมเต็มพื้นที่ว่าง และ <em>All-Access VIP Membership</em> สำหรับช่วงเวลาเร่งด่วนหลังเลิกงาน พร้อมสิทธิพิเศษจองคลาสยอดนิยมล่วงหน้า วิธีนี้ช่วยเพิ่มรายได้สูงสุดตามช่วงเวลาโดยไม่เสียภาพลักษณ์แบรนด์</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> (1) Freemium: Offer free 30-minute \"Office Syndrome Stretch\" intro classes to let prospects experience the studio risk-free. (2) Dynamic + Subscription: Offer tiered monthly subscriptions—a discounted \"Off-Peak Pass\" (10 AM–4 PM) to fill empty studio hours, and a full-priced \"All-Access Pass\" for peak evening hours—maximizing capacity without starting a price war.</p>"
+    },
+    {
+      "id": "c3q4",
+      "num": 4,
+      "isApplied": false,
+      "badge": "ข้อที่ 4 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "จงอธิบายความหมายของ <strong>Price Floor (พื้นราคา)</strong> และ <strong>Price Ceiling (เพดานราคา)</strong> และระบุว่าปัจจัยใดเป็นตัวกำหนดเส้นแบ่งทั้งสองนี้",
+      "q_en": "Explain the concepts of Price Floor and Price Ceiling, and identify what determines each boundary.",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          • <strong>Price Floor (พื้นราคา):</strong> คือระดับราคาต่ำที่สุดที่ธุรกิจสามารถตั้งได้ ซึ่งกำหนดโดย <strong>ต้นทุนการผลิตและจุดคุ้มทุน (Product Cost / Break-even point)</strong> หากตั้งราคาต่ำกว่าเส้นนี้ธุรกิจจะไม่ได้กำไรและขาดทุน<br>\n          • <strong>Price Ceiling (เพดานราคา):</strong> คือระดับราคาสูงสุดที่ธุรกิจสามารถตั้งได้ ซึ่งกำหนดโดย <strong>คุณค่าที่ลูกค้ารับรู้ (Customer Perceived Value)</strong> หากตั้งราคาสูงเกินกว่าเส้นนี้ลูกค้าจะมองว่าไม่คุ้มค่าและไม่มีความต้องการซื้อ (No demand)</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> The Price Floor is determined by product cost and break-even points (no profit below this). The Price Ceiling is determined by customer perceived value (no demand above this). Effective pricing sits between these two boundaries.</p>"
+    },
+    {
+      "id": "c3q5",
+      "num": 5,
+      "isApplied": false,
+      "badge": "ข้อที่ 5 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "กลยุทธ์ <strong>Participative Pricing (การตั้งราคาแบบให้ลูกค้ามีส่วนร่วม)</strong> คืออะไร และสร้างผลดีต่อความสัมพันธ์ระหว่างแบรนด์กับลูกค้าอย่างไร?",
+      "q_en": "What is Participative Pricing, and how does it strengthen the relationship between a brand and its customers?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          <strong>Participative Pricing</strong> คือรูปแบบการตั้งราคาที่เปิดโอกาสให้ผู้ซื้อมีส่วนร่วมในการกำหนดราคาที่จะจ่ายด้วยตนเองภายในขอบเขตที่กำหนด (เช่น ระบบ Pay-What-You-Want หรือการตั้งราคาประมูล/เลือกจ่ายตามความพึงพอใจ)<br>\n          <strong>ผลดี:</strong> ช่วยเพิ่มการมีส่วนร่วม (Engagement) ทำให้ลูกค้ารู้สึกว่าแบรนด์มีความจริงใจและยุติธรรม (Perceived fairness) และดึงดูดลูกค้าที่มีกำลังซื้อแตกต่างกันให้เข้าถึงสินค้าได้</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Participative Pricing allows customers to choose how much they pay within a defined range. It boosts customer engagement, fosters a strong sense of fairness and trust, and accommodates varying budgets.</p>"
+    },
+    {
+      "id": "c3q6",
+      "num": 6,
+      "isApplied": false,
+      "badge": "ข้อที่ 6 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "การตั้งราคาแบบ <strong>Airbnb</strong> เข้ามา Disrupt อุตสาหกรรมโรงแรมแบบดั้งเดิมได้อย่างไร ทั้งในแง่ของราคาและคุณค่าที่เสนอให้ลูกค้า?",
+      "q_en": "How did Airbnb's pricing and value approach disrupt the traditional hotel industry?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          Airbnb นำพื้นที่ว่างในบ้านของคนทั่วไปมาปล่อยเช่า ทำให้ไม่มีต้นทุนค่าก่อสร้างและบริหารโรงแรมขนาดใหญ่ จึงสามารถตั้งราคาที่ย่อมเยาและหลากหลายกว่าโรงแรม (เจาะกลุ่มนักเดินทางที่ประหยัดงบ) พร้อมทั้งมอบคุณค่าใหม่คือ <strong>ประสบการณ์การพักอาศัยแบบคนท้องถิ่น (Personalized local accommodations)</strong> เช่น มีห้องครัวทำอาหารเองได้ หรือพักในย่านที่ไม่มีโรงแรมตั้งอยู่</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> By leveraging existing private homes without heavy hotel overhead, Airbnb offered affordable lodging for budget-conscious travelers alongside unique, personalized local experiences that standardized hotels couldn't match.</p>"
+    },
+    {
+      "id": "c3q7",
+      "num": 7,
+      "isApplied": false,
+      "badge": "ข้อที่ 7 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "เหตุใดระบบ <strong>Subscription Model (การสมัครสมาชิกจ่ายรายเดือน/รายปี)</strong> จึงได้รับความนิยมอย่างมากในยุคดิจิทัล ทั้งต่อฝั่งผู้ประกอบการและฝั่งผู้บริโภค?",
+      "q_en": "Why have Subscription Models become increasingly popular across industries for both businesses and consumers?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          • <strong>ฝั่งผู้ประกอบการ:</strong> สร้างรายได้ที่สม่ำเสมอและคาดการณ์ได้ (Recurring Revenue) สร้างความสัมพันธ์ระยะยาวกับลูกค้า และเก็บข้อมูลพฤติกรรมการใช้งานได้ต่อเนื่อง<br>\n          • <strong>ฝั่งผู้บริโภค:</strong> ลดภาระการจ่ายเงินก้อนใหญ่ในครั้งเดียว (Low upfront cost) มีความยืดหยุ่นสามารถยกเลิกหรือเปลี่ยนแพ็กเกจได้ และได้รับความสะดวกสบายต่อเนื่องโดยไม่ต้องสั่งซื้อซ้ำบ่อยๆ</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> For businesses, subscriptions generate predictable recurring revenue and long-term retention. For consumers, they eliminate high upfront costs and offer continuous, hassle-free access to updated services.</p>"
+    },
+    {
+      "id": "c3q8",
+      "num": 8,
+      "isApplied": true,
+      "badge": "ข้อที่ 8 • โจทย์ประยุกต์ (Applied Case Study)",
+      "q_th": "คุณพัฒนา <strong>\"แอปพลิเคชัน AI ช่วยสรุปบทเรียนและสร้างแฟลชการ์ดสำหรับนักศึกษา\"</strong> จงออกแบบแพ็กเกจราคาแบบ <strong>Freemium</strong> โดยระบุชัดเจนว่าฟีเจอร์ใดควรให้ใช้ \"ฟรี\" (เพื่อดึงดูดและขยายฐานผู้ใช้) และฟีเจอร์ใดควรเก็บเงินในแพ็กเกจ \"Premium\" (เพื่อจูงใจให้นักศึกษายอมจ่ายเงินช่วงใกล้สอบ)",
+      "q_en": "You built an \"AI Study Summarizer & Flashcard App\" for university students. Design a Freemium pricing model specifying which features are Free vs. Premium to maximize conversions during exam season.",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          • <strong>Free Tier (ใช้ฟรีตลอดไป):</strong> อัปโหลดไฟล์ PDF สรุปเนื้อหาได้ฟรี 3 ไฟล์ต่อเดือน, สร้างแฟลชการ์ดพื้นฐานได้ 30 ใบ, และแชร์ลิงก์สรุปให้เพื่อนดูได้ (เพื่อเกิดการบอกต่อในกลุ่มเพื่อน)<br>\n          • <strong>Premium Tier (แพ็กเกจรายเดือนราคาประหยัดสำหรับนักศึกษา หรือแพ็กเกจเหมาช่วงสอบ 1 เดือน):</strong> อัปโหลดไฟล์และเสียงบรรยายได้ไม่จำกัด, สร้างข้อสอบจำลอง (Mock Exam) พร้อมเฉลยละเอียด, โหมดติวเข้มก่อนสอบ (Cram Mode) และส่งออกไฟล์เป็น PDF/Anki ได้</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Free Tier: 3 PDF summaries/month, 30 basic flashcards, and shareable summary links for viral campus growth. Premium Tier (affordable monthly or \"Exam Week Pass\"): Unlimited lecture audio/PDF uploads, AI mock exams with explanations, and offline exports.</p>"
+    },
+    {
+      "id": "c3q9",
+      "num": 9,
+      "isApplied": true,
+      "badge": "ข้อที่ 9 • โจทย์ประยุกต์ (Applied Case Study)",
+      "q_th": "สายการบินต้นทุนต่ำหรือโรงแรมมักใช้ <strong>AI-driven Dynamic Pricing</strong> ปรับราคาขึ้นสูงมากในช่วงเทศกาล จนบางครั้งเกิดกระแสตีกลับจากลูกค้า (Customer Backlash) ว่าราคาแพงเกินจริง หากคุณเป็นหัวหน้าฝ่ายกลยุทธ์ราคา คุณจะมีวิธีสื่อสารหรือออกแบบกติการาคาอย่างไรเพื่อป้องกันความรู้สึกไม่ยุติธรรมนี้?",
+      "q_en": "Airlines and hotels use AI-driven Dynamic Pricing that spikes during holidays, sometimes causing Customer Backlash over perceived unfairness. As pricing lead, how would you mitigate this backlash?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          1. <strong>กำหนดเพดานราคาสูงสุด (Price Cap):</strong> ตั้งลิมิตไม่ให้ AI ปรับราคาพุ่งสูงเกินเหตุในสถานการณ์ฉุกเฉินหรือเทศกาลสำคัญ<br>\n          2. <strong>สื่อสารอย่างโปร่งใสและให้สิทธิพิเศษชดเชย:</strong> เมื่อลูกค้าจองในช่วงราคาสูง (Peak price) ให้แถมสิทธิประโยชน์เพิ่ม เช่น ฟรีน้ำหนักกระเป๋า เลือกที่นั่งฟรี หรือเครดิตอาหาร เพื่อให้ลูกค้ารู้สึกว่าจ่ายแพงขึ้นแต่ได้ \"คุณค่า (Value)\" เพิ่มขึ้นด้วย<br>\n          3. <strong>ระบบล็อกราคา (Price Freeze):</strong> เปิดโอกาสให้ลูกค้าจ่ายเงินมัดจำเล็กน้อยเพื่อล็อกราคาไว้ล่วงหน้าก่อนราคาจะขยับขึ้น</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> (1) Set algorithmic price caps to prevent extreme surge gouging. (2) Bundle added value (free seat selection, lounge access, or flexible changes) into peak-priced tickets to justify the cost. (3) Offer a \"Price Freeze\" option so users can lock in rates early.</p>"
+    },
+    {
+      "id": "c3q10",
+      "num": 10,
+      "isApplied": true,
+      "badge": "ข้อที่ 10 • โจทย์ประยุกต์ (Applied Case Study)",
+      "q_th": "พิพิธภัณฑ์ศิลปะร่วมสมัยหรือคอร์สเรียนออนไลน์แห่งหนึ่งต้องการดึงดูดคนรุ่นใหม่ที่งบน้อยให้เข้าถึงความรู้และศิลปะได้มากขึ้น จงออกแบบแคมเปญ <strong>Participative Pricing (ลูกค้าเลือกจ่ายเอง)</strong> ที่มีกติการัดกุมเพื่อไม่ให้ธุรกิจขาดทุน",
+      "q_en": "A contemporary art museum or online workshop wants to attract budget-conscious youth. Design a Participative Pricing campaign with smart guardrails so the business stays financially sustainable.",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          • <strong>กำหนดช่วงราคาขั้นต่ำและราคาแนะนำ (Defined Range + Reference Price):</strong> จัดแคมเปญ \"Pay-What-You-Can\" เฉพาะวันพุธ โดยกำหนดราคาขั้นต่ำที่ครอบคลุมต้นทุน (เช่น เริ่มต้น 50 บาท) พร้อมแสดงราคาปกติ (เช่น 300 บาท) ให้ลูกค้าเห็นคุณค่าที่แท้จริง<br>\n          • <strong>สร้างแรงจูงใจทางสังคม:</strong> แจ้งว่าทุกบาทที่จ่ายเกินราคาขั้นต่ำจะนำไปสมทบทุนซื้ออุปกรณ์ศิลปะให้เด็กด้อยโอกาส ซึ่งกระตุ้นให้คนที่มีกำลังจ่ายเต็มใจจ่ายในราคาสูงขึ้นเพื่อชดเชยคนที่จ่ายราคาขั้นต่ำ</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Run a mid-week \"Pay-What-You-Can\" day with a cost-covering minimum floor (e.g., 50 THB) and a clear reference price (300 THB). State that contributions above the minimum fund youth art supplies—motivating wealthier patrons to pay more and offset lower-paying visitors.</p>"
+    }
+  ],
+  "ch4": [
+    {
+      "id": "c4q1",
+      "num": 1,
+      "isApplied": false,
+      "badge": "ข้อที่ 1 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "จงอธิบายความแตกต่างระหว่าง Owned Media, Paid Media และ Earned Media พร้อมระบุว่าสื่อประเภทใดสร้างความเชื่อใจ (Trust) ได้สูงสุดและเพราะเหตุใด",
+      "q_en": "Explain the differences between Owned, Paid, and Earned Media. Which one builds the highest trust and why?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          • <strong>Owned Media:</strong> สื่อที่แบรนด์เป็นเจ้าของและควบคุมเนื้อหาได้เอง 100% เช่น เว็บไซต์ เพจ Facebook ของร้าน<br>\n          • <strong>Paid Media:</strong> สื่อที่แบรนด์ต้องจ่ายเงินเพื่อซื้อพื้นที่หรือการเข้าถึง เช่น ยิงแอดโฆษณา จ้างอินฟลูเอนเซอร์<br>\n          • <strong>Earned Media:</strong> สื่อที่เกิดจากการที่ลูกค้าหรือบุคคลภายนอกพูดถึง รีวิว หรือแชร์ต่อให้ฟรีๆ<br>\n          <strong>สื่อที่สร้างความเชื่อใจสูงสุดคือ Earned Media</strong> เพราะเป็นเสียงสะท้อนจากประสบการณ์จริงของผู้ใช้คนอื่น ไม่ใช่คำอวยตัวเองจากแบรนด์</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Owned Media are brand-controlled channels (websites, official pages). Paid Media are paid placements (ads, sponsorships). Earned Media are organic mentions, reviews, and word-of-mouth. Earned Media builds the highest trust because it comes voluntarily from real customer experiences rather than paid brand claims.</p>"
+    },
+    {
+      "id": "c4q2",
+      "num": 2,
+      "isApplied": false,
+      "badge": "ข้อที่ 2 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "จากกรณีศึกษาเปรียบเทียบระหว่าง <strong>Prime Hydration</strong> และ <strong>Liquid Death</strong> อะไรคือสาเหตุที่ทำให้ Liquid Death ประสบความสำเร็จอย่างยั่งยืนมากกว่าการพึ่งพากระแสอินฟลูเอนเซอร์เพียงอย่างเดียว?",
+      "q_en": "Comparing the Prime Hydration and Liquid Death case studies, why did Liquid Death achieve more sustainable brand success than relying solely on influencer hype?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          เพราะ Prime พึ่งพากระแสความดังของยูทูบเบอร์เป็นหลัก เมื่อกระแสซาลงยอดขายจึงตกลงอย่างรวดเร็ว (Transient hype) ในขณะที่ Liquid Death สร้างรากฐานแบรนด์ที่แข็งแรง 3 ด้านคือ:<br>\n          1. <strong>ความแตกต่างชัดเจน (Differentiation):</strong> เปลี่ยนน้ำเปล่าจืดชืดให้ดูเท่เหมือนกระป๋องเบียร์สำหรับสายร็อก/ปาร์ตี้<br>\n          2. <strong>ความบันเทิงและการมีส่วนร่วม (Brandertainment):</strong> ทำคอนเทนต์ตลกร้ายที่คนดูสนุกจนอยากแชร์ต่อเอง<br>\n          3. <strong>พันธกิจเพื่อสังคมที่ชัดเจน (Social Impact):</strong> ใช้กระป๋องอะลูมิเนียมลดขยะพลาสติก (\"Death to Plastic\") ทำให้ผู้บริโภครู้สึกภูมิใจที่ได้สนับสนุน</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Prime relied on transient influencer hype without enduring brand fundamentals. Conversely, Liquid Death built lasting value on 3 pillars: bold Differentiation (rebellious canned water), captivating Brandertainment (dark humor ads), and genuine Social Impact (\"Death to Plastic\" aluminum cans).</p>"
+    },
+    {
+      "id": "c4q3",
+      "num": 3,
+      "isApplied": true,
+      "badge": "ข้อที่ 3 • โจทย์ประยุกต์ (Applied Case Study)",
+      "q_th": "คุณเป็นนักการตลาดของ <strong>\"แบรนด์ประกันสุขภาพสำหรับฟรีแลนซ์\"</strong> ซึ่งกลุ่มเป้าหมายมักเชื่อว่า <em>\"ประกันเป็นเรื่องยุ่งยาก แพง และยังไม่จำเป็นสำหรับคนอายุน้อย\"</em> จงประยุกต์ใช้หลักการ <strong>3 ขั้นตอนสร้างความเชื่อ (Belief)</strong> และเลือกทำคอนเทนต์อย่างน้อย 2 ช่องจาก <strong>Content Matrix</strong> เพื่อเปลี่ยนใจลูกค้ากลุ่มนี้",
+      "q_en": "You market a \"Health Insurance for Freelancers.\" Prospects currently believe \"insurance is complicated, expensive, and unnecessary for young people.\" Apply the 3-step Belief framework and design content from at least 2 quadrants of the Content Matrix to convert them.",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          <strong>1. วิเคราะห์ความเชื่อ (Belief Shift):</strong><br>\n          • <em>ความเชื่อเดิม:</em> ป่วยยาก จ่ายเบี้ยทิ้งเปล่าๆ สู้เก็บเงินไว้เองดีกว่า<br>\n          • <em>ความเชื่อใหม่ที่ต้องสร้าง:</em> ฟรีแลนซ์ไม่มีสวัสดิการบริษัท ป่วยหนักหนึ่งครั้งเงินเก็บทั้งปีอาจหมดได้ การมีประกันแผนยืดหยุ่นคือ \"เกราะป้องกันอิสระทางการเงิน\" ที่จ่ายเริ่มต้นแค่วันละไม่กี่สิบบาท<br><br>\n          <strong>2. ออกแบบคอนเทนต์ตาม Content Matrix:</strong><br>\n          • <em>ช่อง Educate (สร้างการรับรู้ x เหตุผล):</em> ทำ Infographic เปรียบเทียบ \"ค่ารักษาพยาบาลยุคปัจจุบัน vs รายได้ต่อวันของฟรีแลนซ์\" เพื่อให้เห็นตัวเลขความเสี่ยงชัดเจน<br>\n          • <em>ช่อง Entertain (สร้างการรับรู้ x อารมณ์):</em> ทำคลิปสั้นแนวตลกร้าย (TikTok/Reels) จำลองเหตุการณ์ฟรีแลนซ์ปั่นงานจนเข้าโรงพยาบาลแล้วต้องนั่งทำงานบนเตียงคนไข้เพื่อหาเงินจ่ายค่ารักษา<br>\n          • <em>ช่อง Convince (ปิดการขาย x เหตุผล):</em> ทำเครื่องมือคำนวณเบี้ยประกันแบบ Interactive บนหน้าเว็บให้ลูกค้าเลือกปรับวงเงินตามรายได้จริงของตัวเองได้ภายใน 1 นาที</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Belief Shift: Change \"insurance is a waste of money\" to \"insurance protects a freelancer's hard-earned savings since they lack corporate benefits.\" Content Matrix: (1) Educate: Infographics comparing hospital bills vs. freelance daily rates. (2) Entertain: Relatable comedy reels about working from a hospital bed. (3) Convince: An interactive 1-minute premium calculator tailored to variable freelance income.</p>"
+    },
+    {
+      "id": "c4q4",
+      "num": 4,
+      "isApplied": false,
+      "badge": "ข้อที่ 4 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "จงอธิบายขั้นตอนทั้ง 5 ของ <strong>Customer Journey (เส้นทางผู้บริโภค)</strong> ตั้งแต่ Awareness จนถึง Engagement พร้อมยกตัวอย่างสื่อที่เหมาะสมในแต่ละขั้นตอน",
+      "q_en": "Explain the 5 stages of the Customer Journey from Awareness to Engagement, with suitable communication channels for each stage.",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          1. <strong>Awareness (การรับรู้):</strong> ทำให้ลูกค้าเห็นแบรนด์ครั้งแรก ผ่าน <em>คลิปไวรัล TikTok, อินฟลูเอนเซอร์, ป้ายโฆษณา</em><br>\n          2. <strong>Consideration (การพิจารณา):</strong> ลูกค้าเริ่มสนใจและเปรียบเทียบ ผ่าน <em>เว็บไซต์, Landing Page, โฆษณา Retargeting</em><br>\n          3. <strong>Search (การค้นหาข้อมูล):</strong> ลูกค้าค้นหารีวิวและรายละเอียดเพิ่ม ผ่าน <em>Google Search, รีวิวใน YouTube/Pantip, แชตถามแอดมิน</em><br>\n          4. <strong>Purchase (การตัดสินใจซื้อ):</strong> ช่องทางปิดการขาย ผ่าน <em>หน้าร้าน, Shopee/Lazada, LINE MyShop</em><br>\n          5. <strong>Engagement (การมีส่วนร่วมหลังการซื้อ):</strong> รักษาฐานลูกค้าให้ซื้อซ้ำและบอกต่อ ผ่าน <em>ระบบสะสมแต้ม (Loyalty Program), อีเมล/LINE แจ้งโปรโมชันพิเศษ</em></p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> (1) Awareness: Viral videos, influencers. (2) Consideration: Website, retargeting ads. (3) Search: Search engines, reviews, customer support. (4) Purchase: E-commerce, retail stores, direct chat. (5) Engagement: Loyalty programs, exclusive offers.</p>"
+    },
+    {
+      "id": "c4q5",
+      "num": 5,
+      "isApplied": false,
+      "badge": "ข้อที่ 5 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "กฏสัดส่วนคอนเทนต์ <strong>80% Educate / 20% Take Action</strong> หมายถึงอะไร และเหตุใดการโพสต์ขายของ 100% จึงไม่ได้ผลในยุคปัจจุบัน?",
+      "q_en": "What does the \"80% Educate / 20% Take Action\" content rule mean, and why does 100% hard-selling fail today?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          หมายถึงการสร้างคอนเทนต์โดยเน้น <strong>ให้ความรู้ เคล็ดลับ หรือคุณค่าที่เป็นประโยชน์แก่ผู้ชม 80%</strong> และมีคอนเทนต์ <strong>เสนอขายหรือกระตุ้นให้ซื้อสินค้าเพียง 20%</strong><br>\n          <strong>เหตุผล:</strong> ผู้บริโภคยุคนี้เบื่อโฆษณายัดเยียดและสามารถปัดหนีได้ในเสี้ยววินาที การให้ความรู้ 80% จะช่วยสร้างความเชื่อใจ (Belief) และพิสูจน์ความเชี่ยวชาญของแบรนด์ก่อน เมื่อลูกค้าเชื่อใจแล้ว คอนเทนต์ขายของอีก 20% จึงจะปิดการขายได้ผล</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Dedicate 80% of content to educating and helping the audience, and only 20% to direct sales calls-to-action. Consumers tune out constant hard-selling; educational value builds trust and belief first so the 20% pitch converts naturally.</p>"
+    },
+    {
+      "id": "c4q6",
+      "num": 6,
+      "isApplied": false,
+      "badge": "ข้อที่ 6 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "เสาหลักทั้ง 4 ของการสื่อสารการตลาดแบบบูรณาการ (4 Pillars of IMC: <strong>Content, Channels, Stakeholders, Results</strong>) เชื่อมโยงกับคำถาม WHAT, WHERE, WHOM, WHY อย่างไร?",
+      "q_en": "How do the 4 Pillars of IMC (Content, Channels, Stakeholders, Results) align with WHAT, WHERE, WHOM, and WHY?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          • <strong>Content = WHAT (สื่อสารอะไร):</strong> ข้อความหลักและคุณค่าที่ต้องการส่งมอบให้ตรงใจผู้รับสาร<br>\n          • <strong>Channels = WHERE (สื่อสารที่ไหน):</strong> ช่องทางและจุดสัมผัสทั้งออนไลน์และออฟไลน์ที่กลุ่มเป้าหมายใช้งาน<br>\n          • <strong>Stakeholders = WHOM (สื่อสารกับใคร):</strong> กลุ่มเป้าหมายลูกค้า พนักงาน คู่ค้า และผู้มีส่วนได้ส่วนเสียทั้งหมด<br>\n          • <strong>Results = WHY (สื่อสารไปเพื่ออะไร/วัดผลอย่างไร):</strong> เป้าหมายและผลตอบแทนจากการลงทุนสื่อสาร (ROCI) เช่น ยอดขาย ความภักดี หรือการรับรู้</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Content = WHAT (messages & incentives), Channels = WHERE (media touchpoints), Stakeholders = WHOM (target audiences & publics), and Results = WHY (expectations & financial/behavioral ROI).</p>"
+    },
+    {
+      "id": "c4q7",
+      "num": 7,
+      "isApplied": false,
+      "badge": "ข้อที่ 7 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "<strong>Virtual Influencers (อินฟลูเอนเซอร์เสมือนจริง)</strong> มีข้อได้เปรียบอย่างไรเมื่อเทียบกับอินฟลูเอนเซอร์ที่เป็นมนุษย์ และแบรนด์ควรระมัดระวังเรื่องใดในการนำมาใช้?",
+      "q_en": "What advantages do Virtual Influencers offer compared to human influencers, and what risks must brands watch out for?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          • <strong>ข้อได้เปรียบ:</strong> แบรนด์สามารถควบคุมภาพลักษณ์และบทพูดได้ 100% ไม่เหนื่อย ทำงานได้ 24 ชั่วโมง ไม่มีข่าวฉาวหรือพฤติกรรมไม่เหมาะสมในชีวิตจริง และปรับเปลี่ยนลุคให้เข้ากับแคมเปญล้ำสมัยได้ง่าย<br>\n          • <strong>ข้อควรระวัง:</strong> อาจขาดความจริงใจและความน่าเชื่อถือ (Authenticity) เมื่อรีวิวสินค้าที่ต้องใช้ความรู้สึกจริง เช่น อาหารหรือสกินแคร์ เพราะผู้บริโภครู้ว่า AI ไม่ได้กินหรือใช้สินค้าจริง</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Advantages: 100% brand control, zero human scandals, 24/7 availability, and futuristic appeal. Risks: Lack of genuine authenticity—consumers know virtual avatars cannot actually taste food or test skincare.</p>"
+    },
+    {
+      "id": "c4q8",
+      "num": 8,
+      "isApplied": true,
+      "badge": "ข้อที่ 8 • โจทย์ประยุกต์ (Applied Case Study)",
+      "q_th": "คุณกำลังจะเปิดตัว <strong>\"คาเฟ่แมวและพื้นที่ทำงาน (Cat Café & Co-working Space)\"</strong> แห่งใหม่ จงวางแผนแคมเปญสื่อสารให้ครบทั้ง 3 เป้าหมายหลัก ได้แก่ <strong>(1) Branding (สร้างความแตกต่าง)</strong>, <strong>(2) Selling (กระตุ้นยอดขาย)</strong> และ <strong>(3) Happening (สร้างกระแสและดึงคนเข้าร้าน)</strong>",
+      "q_en": "You are launching a new \"Cat Café & Co-working Space.\" Design a communication campaign covering all 3 main objectives: (1) Branding, (2) Selling, and (3) Happening.",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          1. <strong>Branding (สร้างความแตกต่าง):</strong> วางตำแหน่งเป็น \"คาเฟ่แมวเงียบสงบสำหรับคนทำงานจริงจัง\" แยกโซนทำงาน (มีปลั๊กไฟ Wi-Fi แรง แมวเดินเล่นเงียบๆ) ออกจากโซนเล่นกับแมวอย่างชัดเจน แตกต่างจากคาเฟ่แมวทั่วไปที่เสียงดัง<br>\n          2. <strong>Selling (กระตุ้นยอดขาย):</strong> ออกโปรโมชันเปิดร้าน \"Work-from-Cat-Café Pass\" จ่าย 199 บาท นั่งทำงานได้ทั้งวันพร้อมเครื่องดื่ม 1 แก้ว และขนมแมวเลีย 1 ซอง<br>\n          3. <strong>Happening (สร้างกระแส):</strong> จัดกิจกรรมวันเปิดตัว \"รับสมัครพนักงานตำแหน่ง CEO (Chief Entertainment Officer - แมวจรจัดหาบ้าน)\" เชิญเพจทาสแมวและครีเอเตอร์มาไลฟ์สดเปิดร้านวันแรกเพื่อสร้างกระแสไวรัล</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> (1) Branding: Differentiate as a quiet, productivity-focused co-working space with separate cat-play zones. (2) Selling: Offer a 199 THB \"All-Day Work Pass\" bundling coffee and cat treats. (3) Happening: Host a viral launch event crowning a rescued cat as \"Chief Purr Officer\" with pet influencers.</p>"
+    },
+    {
+      "id": "c4q9",
+      "num": 9,
+      "isApplied": true,
+      "badge": "ข้อที่ 9 • โจทย์ประยุกต์ (Applied Case Study)",
+      "q_th": "แบรนด์เครื่องดื่มสมุนไพรเพื่อสุขภาพยี่ห้อหนึ่งต้องการสร้างแคมเปญ <strong>UGC (User-Generated Content)</strong> เพื่อเปลี่ยนลูกค้าทั่วไปให้กลายเป็น <strong>Earned Media</strong> คุณจะออกแบบกิจกรรมหรือกติกาอย่างไรให้ลูกค้ารู้สึกสนุกและเต็มใจโพสต์รีวิวสินค้าลงโซเชียลมีเดียของตัวเอง?",
+      "q_en": "A herbal wellness drink brand wants to run a UGC campaign to generate Earned Media. What fun, low-barrier activity would motivate customers to post organically on their social feeds?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          • <strong>ออกแบบแพ็กเกจให้มีส่วนร่วม:</strong> พิมพ์ข้อความทำนายดวงหรือคำคมให้กำลังใจคนทำงานซ่อนอยู่ใต้ฝาขวดหรือข้างฉลาก (เช่น \"วันนี้เจ้านายไม่ตามงาน\" หรือ \"โปรเจกต์ผ่านฉลุย\")<br>\n          • <strong>แคมเปญบน TikTok/IG Stories:</strong> สร้างฟิลเตอร์ AR สุ่มคำทำนายจากขวดเครื่องดื่ม ให้ลูกค้าถ่ายคลิปตอนเปิดขวดลุ้นข้อความพร้อมติดแฮชแท็กแคมเปญ ลุ้นรับเซ็ตเครื่องดื่มส่งฟรีถึงออฟฟิศยกทีม วิธีนี้สนุก ไม่ดูเหมือนถูกบังคับขายของ ทำให้คนอยากแชร์เองตามธรรมชาติ</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Print witty daily fortunes or office-survival quotes under bottle caps and launch a matching AR fortune filter on TikTok/IG. Customers love sharing fun, relatable luck reveals with coworkers, naturally generating authentic Earned Media.</p>"
+    },
+    {
+      "id": "c4q10",
+      "num": 10,
+      "isApplied": true,
+      "badge": "ข้อที่ 10 • โจทย์ประยุกต์ (Applied Case Study)",
+      "q_th": "ผู้บริหารบริษัทอสังหาริมทรัพย์แห่งหนึ่งต้องการใช้ <strong>Generative AI</strong> เขียนบทความและสร้างภาพโฆษณาทั้งหมด 100% เพื่อประหยัดงบการตลาด จากบทเรียนเรื่อง <em>\"AI vs Being Human (Raw & Real)\"</em> คุณจะให้คำแนะนำผู้บริหารท่านนี้อย่างไร?",
+      "q_en": "A real estate executive wants to use Generative AI to produce 100% of ad copy and visuals to cut costs. Based on \"AI vs. Being Human (Raw & Real),\" how would you advise them?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          • <strong>ชี้ให้เห็นความเสี่ยง:</strong> การซื้อบ้านเป็นการตัดสินใจครั้งใหญ่ที่ต้องใช้ความเชื่อใจสูง หากใช้ภาพบ้านที่สร้างจาก AI หรือคำโฆษณาที่ดูประดิษฐ์ 100% ลูกค้าจะรู้สึกว่าไม่จริงใจ (Fake) และไม่กล้าซื้อ<br>\n          • <strong>แนวทางผสมผสาน (AI + Human):</strong> ใช้ AI ช่วยร่างไอเดีย วางโครงสร้างบทความ และปรับแต่งแอดให้ตรงกลุ่มเป้าหมาย (เพื่อประหยัดเวลา) แต่ในส่วนของ <strong>ภาพถ่ายโครงการจริง บรรยากาศการใช้ชีวิตจริงของลูกบ้าน และวิดีโอรีวิวจากผู้อยู่อาศัยจริง (Raw & Real)</strong> ต้องใช้ภาพและเรื่องราวจริงจากมนุษย์เพื่อสร้างความน่าเชื่อถือสูงสุด</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Advise against 100% AI content because homebuying requires deep trust, and synthetic visuals feel deceptive. Instead, use AI for drafting and ad targeting efficiency, while keeping real photography and raw, unscripted resident testimonials human-made.</p>"
+    }
+  ],
+  "ch5": [
+    {
+      "id": "c5q1",
+      "num": 1,
+      "isApplied": false,
+      "badge": "ข้อที่ 1 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "จงอธิบายความแตกต่างระหว่าง <strong>Omnichannel Marketing</strong> และ <strong>Metamarketing</strong> พร้อมยกตัวอย่างประกอบ",
+      "q_en": "Explain the difference between Omnichannel Marketing and Metamarketing, providing concrete examples.",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          <strong>Omnichannel Marketing</strong> คือการเชื่อมต่อช่องทางออนไลน์และออฟไลน์ให้ทำงานประสานกันอย่างราบรื่น (Online AND Offline) เช่น สั่งซื้อสินค้าผ่านแอปฯ แล้วไปรับที่หน้าร้าน<br>\n          <strong>Metamarketing</strong> คือการก้าวข้ามไปอีกขั้นด้วยการหลอมรวมประสบการณ์ดิจิทัลเข้าไปในพื้นที่จริง หรือนำประสบการณ์จริงไปไว้ในโลกเสมือน (Online IN Offline / Offline IN Online) เช่น แอปฯ <em>IKEA Place</em> ที่ใช้ AR จำลองเฟอร์นิเจอร์มาวางในห้องนอนจริงของเรา หรือร้าน <em>Amazon Go</em> ที่ใช้เซ็นเซอร์และ AI ให้ลูกค้าหยิบของแล้วเดินออกจากร้านโดยไม่ต้องต่อคิวจ่ายเงิน</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Omnichannel connects online and offline channels seamlessly (Online AND Offline). Metamarketing goes further by embedding digital experiences inside physical spaces or vice versa (Online IN Offline), such as IKEA's AR app placing virtual furniture in real rooms, or Amazon Go's \"Just Walk Out\" spatial technology.</p>"
+    },
+    {
+      "id": "c5q2",
+      "num": 2,
+      "isApplied": false,
+      "badge": "ข้อที่ 2 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "แนวคิด <strong>\"The Third Place (พื้นที่ที่สาม)\"</strong> คืออะไร และเหตุใดแบรนด์ค้าปลีกยุคใหม่จึงต้องให้ความสำคัญกับการสร้างพื้นที่ลักษณะนี้?",
+      "q_en": "What is the concept of \"The Third Place,\" and why is it crucial for modern retail brands?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          <strong>The Third Place</strong> คือพื้นที่ทางสังคมที่อยู่นอกเหนือจาก \"บ้าน (พื้นที่ที่ 1)\" และ \"ที่ทำงาน (พื้นที่ที่ 2)\" ซึ่งเป็นสถานที่ที่ผู้คนมารวมตัว พักผ่อน แลกเปลี่ยนความสนใจ และรู้สึกเป็นส่วนหนึ่งของชุมชน<br>\n          <strong>ความสำคัญ:</strong> เพราะปัจจุบันลูกค้าซื้อของออนไลน์ที่ไหนก็ได้ หน้าร้านจึงอยู่รอดไม่ได้ถ้าเป็นแค่ที่วางขายของ การเปลี่ยนร้านให้เป็น Third Place (เช่น Nike House of Innovation หรือร้านหนังสือ Barnes & Noble) ช่วยสร้างความผูกพันทางอารมณ์ ประสบการณ์ประสาทสัมผัส และความภักดีต่อแบรนด์ที่โลกออนไลน์ให้ไม่ได้</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> The Third Place is a welcoming social hub beyond home (first place) and work (second place) where people gather and connect. Since online shopping offers pure convenience, physical stores must become Third Places to foster community, multisensory engagement, and deeper emotional brand loyalty.</p>"
+    },
+    {
+      "id": "c5q3",
+      "num": 3,
+      "isApplied": true,
+      "badge": "ข้อที่ 3 • โจทย์ประยุกต์ (Applied Case Study)",
+      "q_th": "ธุรกิจร้านกาแฟและเบเกอรี่ท้องถิ่นแห่งหนึ่งในกรุงเทพฯ ต้องการปรับตัวรับเมกะเทรนด์ <strong>Aging Society (สังคมผู้สูงอายุ)</strong> และ <strong>Societal + Digital Marketing</strong> จงเสนอแนวทางการปรับตัวโดยใช้กรอบ <strong>Digital Transformation 5 ด้าน</strong> (ขายอะไร, ผลิตอย่างไร, ขายอย่างไร, ระบบ IT และพนักงาน) อย่างน้อย 3 ด้าน",
+      "q_en": "A local Bangkok café/bakery wants to adapt to Thailand's Aging Society and the Societal + Digital Marketing concept. Propose a transformation plan covering at least 3 of the 5 Fronts of Digital Transformation (What we sell, How we produce, How we sell, IT backbone, Workforce).",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          1. <strong>What we sell (สิ่งที่ขาย - ตอบโจทย์สังคมสูงวัยและสุขภาพ):</strong> ออกเมนูเบเกอรี่และเครื่องดื่มเพื่อสุขภาพ เช่น ขนมปังโฮลวีตน้ำตาลต่ำ ชาสมุนไพรออร์แกนิก และระบุข้อมูลโภชนาการชัดเจนบนบรรจุภัณฑ์รักษ์โลกที่ย่อยสลายได้ (Societal Marketing)<br>\n          2. <strong>How we sell it (วิธีที่ขาย - สร้าง Third Place & Omnichannel):</strong> จัดมุมนั่งในร้านให้สว่าง เดินสะดวก ปลอดภัยสำหรับผู้สูงวัย และมีเวิร์กชอปทำขนมช่วงบ่ายให้ผู้สูงวัยมาเข้าสังคม ส่วนช่องทางออนไลน์ใช้ระบบสั่งผ่าน LINE ที่ตัวอักษรใหญ่ ใช้ง่าย พร้อมบริการส่งตรงถึงบ้าน<br>\n          3. <strong>How we produce it & IT Backbone (การผลิตและระบบข้อมูล):</strong> ใช้ระบบ POS และ Big Data วิเคราะห์ยอดขายรายวันเพื่อคำนวณปริมาณวัตถุดิบให้พอดี ลดขยะอาหาร (Food Waste) และใช้ QR Code ให้ลูกค้าสแกนดูแหล่งที่มาของเมล็ดกาแฟและวัตถุดิบออร์แกนิกจากเกษตรกรไทย</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> (1) What we sell: Introduce low-sugar, high-fiber functional bakery items in eco-friendly packaging. (2) How we sell it: Design an accessible, well-lit \"Third Place\" café for seniors to socialize, paired with a large-font, easy-to-use LINE ordering system for home delivery. (3) How we produce & IT: Use data analytics to forecast demand and minimize food waste, plus QR codes showing transparent sourcing from local organic farmers.</p>"
+    },
+    {
+      "id": "c5q4",
+      "num": 4,
+      "isApplied": false,
+      "badge": "ข้อที่ 4 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "จงอธิบายโครงสร้าง <strong>3 ชั้นของ Metamarketing</strong> (Experience Layer, Environment Layer, Enabler Layer) และยกตัวอย่างเทคโนโลยีที่อยู่ในชั้น Enabler Layer มาอย่างน้อย 3 อย่าง",
+      "q_en": "Explain the 3 Layers of Metamarketing (Experience, Environment, and Enabler Layers) and name at least 3 technologies in the Enabler Layer.",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          1. <strong>The Experience Layer (ชั้นประสบการณ์):</strong> สิ่งที่ลูกค้าสัมผัสได้โดยตรง เช่น ประสบการณ์ประสาทสัมผัสทั้ง 5 (Multisensory), พื้นที่อัจฉริยะ (Spatial marketing เช่น เดินหยิบของแล้วออกได้เลย) และการตลาดบนเมตาเวิร์ส<br>\n          2. <strong>The Environment Layer (ชั้นสภาพแวดล้อม):</strong> การสร้างพื้นที่เสมือนจริงหรือกึ่งจริงกึ่งเสมือน เช่น Extended Reality (XR) และโลก Metaverse<br>\n          3. <strong>The Enabler Layer (ชั้นเทคโนโลยีขับเคลื่อนเบื้องหลัง):</strong> เทคโนโลยีโครงสร้างพื้นฐานที่ทำให้เกิดประสบการณ์ได้จริง ได้แก่ <strong>IoT</strong> (เก็บข้อมูล), <strong>AI</strong> (ประมวลผล), <strong>Spatial Computing</strong>, <strong>AR/VR</strong> และ <strong>Blockchain</strong></p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> (1) Experience Layer: Multisensory, spatial (\"Just Walk Out\"), and metaverse experiences. (2) Environment Layer: Extended Reality (XR) and Metaverse spaces. (3) Enabler Layer: IoT, AI, Spatial Computing, AR/VR, and Blockchain.</p>"
+    },
+    {
+      "id": "c5q5",
+      "num": 5,
+      "isApplied": false,
+      "badge": "ข้อที่ 5 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "ภาวะ <strong>Accelerated Product Commoditization (การที่สินค้ากลายเป็นของธรรมดาที่เหมือนกันหมดอย่างรวดเร็ว)</strong> และ <strong>Shortened Product Lifecycle (วงจรชีวิตสินค้าสั้นลง)</strong> บังคับให้นักการตลาดต้องปรับตัวอย่างไร?",
+      "q_en": "How do \"Accelerated Product Commoditization\" and \"Shortened Product Lifecycles\" force marketers to adapt?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          เพราะอินเทอร์เน็ตทำให้ลูกค้าเปรียบเทียบสเปกและราคาสินค้าได้ในไม่กี่วินาที และเทรนด์ความชอบเปลี่ยนไวมาก ทำให้สินค้าล้าสมัยเร็วและแข่งขันกันด้วยตัวสินค้าอย่างเดียวไม่ได้อีกต่อไป นักการตลาดจึงถูกบังคับให้ต้องสร้าง <strong>นวัตกรรมด้านประสบการณ์ลูกค้า (Customer Experience Innovation)</strong> เพื่อสร้างความผูกพัน ทำให้ลูกค้ายอมจ่ายแพงขึ้น ซื้อมากขึ้น และบอกต่อ</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Internet transparency makes comparing specs effortless while shifting trends shorten product lifespans. Businesses can no longer compete on product features alone and must innovate on Customer Experience to drive loyalty and willingness to pay.</p>"
+    },
+    {
+      "id": "c5q6",
+      "num": 6,
+      "isApplied": false,
+      "badge": "ข้อที่ 6 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "<strong>Sharing Economy (เศรษฐกิจแบ่งปัน)</strong> คืออะไร และมีลักษณะสำคัญ 5 ประการอะไรบ้าง? ยกตัวอย่างธุรกิจที่ใช้โมเดลนี้",
+      "q_en": "What is the Sharing Economy, and what are its 5 key characteristics? Provide business examples.",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          <strong>Sharing Economy</strong> คือระบบเศรษฐกิจที่ใช้แพลตฟอร์มเทคโนโลยีเป็นตัวกลางให้ผู้ใช้เข้าถึงทรัพยากรทั้งที่จับต้องได้และจับต้องไม่ได้แบบชั่วคราวโดยไม่ต้องเป็นเจ้าของ มี 5 ลักษณะสำคัญ:<br>\n          1. การเข้าถึงสินค้า/บริการแบบชั่วคราว (Temporary access)<br>\n          2. มีการแลกเปลี่ยนมูลค่าทางเศรษฐกิจ (Transfer of economic value)<br>\n          3. มีแพลตฟอร์มเป็นตัวกลาง (Platform mediation)<br>\n          4. ผู้บริโภคขยายบทบาทเป็นได้ทั้งผู้ให้บริการและผู้ใช้บริการ (Provider & User)<br>\n          5. แหล่งทรัพยากรมาจากฝูงชน/คนทั่วไป (Crowd-sourced supply)<br>\n          <strong>ตัวอย่าง:</strong> Grab, Uber, Airbnb, บริการเช่าชุดหรือเช่าพาวเวอร์แบงก์</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> A scalable socioeconomic system using tech platforms for temporary access to crowd-sourced resources. Its 5 traits are: temporary access, economic value transfer, platform mediation, dual consumer-provider roles, and crowd-sourced supply (e.g., Airbnb, Uber).</p>"
+    },
+    {
+      "id": "c5q7",
+      "num": 7,
+      "isApplied": false,
+      "badge": "ข้อที่ 7 • ความเข้าใจพื้นฐาน (Basic Concept)",
+      "q_th": "ในการสร้างความโปร่งใสในห่วงโซ่อุปทานที่ยั่งยืน (Sustainable Supply Chain) แนวทางแบบ <strong>Control Orientation</strong> แตกต่างจาก <strong>Relational Orientation</strong> อย่างไร?",
+      "q_en": "In creating sustainable supply chain transparency, how does a Control Orientation differ from a Relational Orientation?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          • <strong>Control Orientation (เน้นการควบคุมตรวจสอบ):</strong> มองเทคโนโลยีเป็นเครื่องมือเก็บข้อมูลพฤติกรรมซัพพลายเออร์อย่างเข้มงวด รวดเร็ว และปลอดภัย เช่น การใช้เซ็นเซอร์ IoT, RFID, กล้องวงจรปิด และระบบตรวจสอบ (Audit) เพื่อเฝ้าระวังแบบเรียลไทม์<br>\n          • <strong>Relational Orientation (เน้นความสัมพันธ์และความร่วมมือ):</strong> มองเทคโนโลยีเป็นสะพานเชื่อมความสัมพันธ์และส่งเสริมการพูดคุยร่วมมือกันตลอดห่วงโซ่อุปทาน เช่น สายด่วนรับฟังเสียงแรงงาน (Phone helplines) และเวทีแลกเปลี่ยนความร่วมมือระหว่างผู้มีส่วนได้ส่วนเสีย</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Control Orientation uses tech (IoT, RFID, audits) to monitor supplier compliance securely in real time. Relational Orientation uses tech (worker helplines, industry forums) to build trust, dialogue, and collaborative sustainability.</p>"
+    },
+    {
+      "id": "c5q8",
+      "num": 8,
+      "isApplied": true,
+      "badge": "ข้อที่ 8 • โจทย์ประยุกต์ (Applied Case Study)",
+      "q_th": "จากปรากฏการณ์ <strong>TikTok Economy</strong> ที่ผู้บริโภคใช้เวลาอยู่บนแอปฯ วิดีโอสั้นสูงมาก หากคุณเป็นแบรนด์ขาย <strong>\"อุปกรณ์เครื่องเขียนและแพลนเนอร์\"</strong> คุณจะปรับกลยุทธ์การตลาดและคอนเทนต์อย่างไรให้สอดรับกับพฤติกรรมนี้?",
+      "q_en": "Given the rise of the \"TikTok Economy,\" if you market a \"Stationery & Planner Brand,\" how would you adapt your marketing and content strategy to thrive on short-video platforms?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          1. <strong>ทำคอนเทนต์แนว ASMR และจัดโต๊ะ (Study-with-me / Desk Setup):</strong> ถ่ายคลิปสั้นเสียงเขียนปากกา เสียงเปิดกระดาษ และวิธีจัดตารางชีวิตให้น่ามอง (กระตุ้นประสาทสัมผัสทางตาและหู)<br>\n          2. <strong>ใช้ TikTok Shop & Live Streaming:</strong> ปักตะกร้าสินค้าในคลิปให้กดซื้อได้ทันทีโดยไม่ต้องออกจากแอปฯ (Frictionless) และไลฟ์จัดเซ็ตสมุดตามสีมงคลหรือสไตล์ของคนดูแต่ละคน<br>\n          3. <strong>ร่วมมือกับ Micro-Creators สายเรียน/ทำงาน:</strong> ส่งสมุดให้ครีเอเตอร์สายจดสรุป (Studygram/StudyTok) ทดลองใช้จริงเพื่อสร้างกระแสบอกต่อ</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> (1) Create ASMR writing and \"Study-with-me\" desk setup reels appealing to sight and sound. (2) Enable frictionless in-app checkout via TikTok Shop and host live custom bundle sessions. (3) Partner with StudyTok micro-creators for authentic usage demos.</p>"
+    },
+    {
+      "id": "c5q9",
+      "num": 9,
+      "isApplied": true,
+      "badge": "ข้อที่ 9 • โจทย์ประยุกต์ (Applied Case Study)",
+      "q_th": "จากกรณีศึกษา <strong>Coca-Cola (\"AI meets Human Ingenuity\")</strong> ที่ใช้ทั้ง AI และความคิดสร้างสรรค์ของมนุษย์ในการออกรสชาติใหม่และการตลาด คุณจะนำแนวคิด <strong>AI + HI (Human Intelligence)</strong> นี้มาประยุกต์ใช้กับ <strong>\"แบรนด์ไอศกรีมโฮมเมดของไทย\"</strong> ได้อย่างไร?",
+      "q_en": "Inspired by Coca-Cola's \"AI meets Human Ingenuity\" approach, how would you apply AI + HI (Human Intelligence) to a \"Thai Homemade Ice Cream Brand\"?",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          • <strong>ใช้ AI (Social Listening & Ideation):</strong> ใช้ AI วิเคราะห์ข้อมูลการพูดถึงรสชาติอาหารและขนมที่กำลังเป็นไวรัลในโซเชียลไทย (เช่น ชานม ผลไม้ตามฤดูกาล ขนมไทย) และช่วยคิดคู่รสชาติแปลกใหม่ที่คนคาดไม่ถึง รวมถึงช่วยออกแบบภาพกราฟิกโปรโมต<br>\n          • <strong>ใช้ HI (Human Ingenuity & Craft):</strong> ให้เชฟผู้เชี่ยวชาญนำไอเดียจาก AI มาชิม ปรับสูตรความหวานและเนื้อสัมผัสให้กลมกล่อมถูกปากคนไทยจริงๆ (ซึ่ง AI ชิมไม่ได้) และตั้งชื่อรสชาติที่มีเรื่องราวอบอุ่นชวนให้นึกถึงความทรงจำวัยเด็ก</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> Use AI for social listening on trending local flavors and generating unusual flavor pairings/visual concepts. Then apply Human Intelligence (HI) as chefs taste-test, balance sweetness/texture, and craft nostalgic storytelling around the flavors.</p>"
+    },
+    {
+      "id": "c5q10",
+      "num": 10,
+      "isApplied": true,
+      "badge": "ข้อที่ 10 • โจทย์ประยุกต์ (Applied Case Study)",
+      "q_th": "ผู้ผลิตเสื้อผ้าแฟชั่นรายหนึ่งในไทยกำลังเผชิญวิกฤต <strong>\"สินค้าจีนราคาถูกทะลักเข้ามาแข่ง (Price War)\"</strong> และ <strong>\"ต้นทุนพลังงานผันผวน\"</strong> จงใช้กรอบการวิเคราะห์ <strong>Outside-in (PESTEL)</strong> และ <strong>Inside-out (VRIO / Value Proposition)</strong> เสนอทางรอดให้ธุรกิจนี้",
+      "q_en": "A Thai fashion manufacturer faces a flood of cheap imported fast fashion and volatile energy costs. Using Outside-in (PESTEL) and Inside-out (VRIO / Value Proposition) frameworks, propose a survival strategy.",
+      "ans_html": "<p><strong>แนวคำตอบ (TH):</strong><br>\n          1. <strong>Outside-in (มองโอกาสจากเทรนด์ภายนอก):</strong> เลิกแข่งตัดราคาในตลาดแมส แต่หันมาจับเทรนด์สิ่งแวดล้อม (Environment - Net Zero) และสังคม (Social - เทรนด์รักษ์โลกและภูมิใจในอัตลักษณ์ท้องถิ่น) รวมถึงกลุ่มผู้สูงอายุ/คนรักสุขภาพ<br>\n          2. <strong>Inside-out (ดึงจุดแข็งภายในมาสร้างคุณค่าใหม่):</strong> ใช้ความเชี่ยวชาญด้านการตัดเย็บประณีตและผ้าทอท้องถิ่นไทย (ซึ่งสินค้าจีนลอกเลียนแบบได้ยากตามหลัก VRIO) พัฒนาเป็น <strong>แฟชั่นยั่งยืน (Sustainable Fashion)</strong> ใช้ผ้าใยธรรมชาติที่ระบายอากาศดีเหมาะกับอากาศร้อนจัด และบริการตัดปรับไซส์เฉพาะบุคคล (Personalization) ทำให้สร้างกำไรสูงได้โดยไม่ต้องลงไปเล่นสงครามราคา</p>\n          <p class=\"en-ans\"><strong>Sample Answer (EN):</strong> (1) Outside-in: Escape mass price wars by targeting eco-conscious (Environmental) and local-pride (Social) trends. (2) Inside-out (VRIO): Leverage unique Thai craftsmanship and breathable natural fabrics that cheap imports cannot replicate, offering sustainable, custom-fitted garments with higher margins.</p>"
+    }
+  ]
+};
+
+// Fix heading number typo in HTML headers (10 ข้อ per chapter)
+document.querySelectorAll('.quiz-header strong').forEach(el => {
+  el.textContent = el.textContent.replace('(15 ข้อ)', '(10 ข้อ)');
+});
+document.querySelectorAll('.ch-header button').forEach(el => {
+  el.textContent = el.textContent.replace('(15 ข้อ)', '(10 ข้อ)');
+});
+
+// ==================== STATE & LOCALSTORAGE ====================
+const STORAGE_KEY = "mkt_disruptive_study_guide_v1";
+let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+  typed: {},        // { c1q1: "user typed answer" }
+  revealed: {},     // { c1q1: true }
+  mastered: {},     // { c1q1: true }
+  examMode: false,  // false = Practice (can reveal anytime), true = Exam Simulation (locks answer reveal until Submit Chapter)
+  submitted: {},    // { ch1: true }
+  theme: "light"
+};
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+// ==================== INITIALIZATION ====================
+document.addEventListener("DOMContentLoaded", () => {
+  applyTheme(state.theme);
+  updateModeBtn();
+  renderVocabTables();
+  ["ch1", "ch2", "ch3", "ch4", "ch5"].forEach(ch => renderQuiz(ch));
+  renderMasterVocab();
+  updateScores();
+  startTimer();
+  setupNavigation();
+});
+
+// ==================== NAVIGATION & SCROLL PROGRESS ====================
+function setupNavigation() {
+  const tabs = document.querySelectorAll("#chapterTabs .tab-btn");
+  tabs.forEach(btn => {
+    btn.addEventListener("click", () => {
+      tabs.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const target = btn.dataset.target;
+      const sections = document.querySelectorAll(".chapter-section");
+      sections.forEach(sec => {
+        if (target === "all") {
+          sec.classList.toggle("visible", sec.id !== "vocab");
+        } else {
+          sec.classList.toggle("visible", sec.id === target);
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  window.addEventListener("scroll", () => {
+    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+    document.getElementById("progressBar").style.width = scrolled + "%";
+  });
+}
+
+function scrollToQuiz(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// ==================== THEME & EXAM MODE ====================
+document.getElementById("themeToggleBtn").addEventListener("click", () => {
+  state.theme = state.theme === "light" ? "dark" : "light";
+  applyTheme(state.theme);
+  saveState();
+});
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+}
+
+document.getElementById("modeToggleBtn").addEventListener("click", () => {
+  state.examMode = !state.examMode;
+  saveState();
+  updateModeBtn();
+  ["ch1", "ch2", "ch3", "ch4", "ch5"].forEach(ch => renderQuiz(ch));
+});
+
+function updateModeBtn() {
+  const btn = document.getElementById("modeToggleBtn");
+  if (state.examMode) {
+    btn.textContent = "📝 โหมดจำลองสอบจริง";
+    btn.style.borderColor = "var(--warning)";
+  } else {
+    btn.textContent = "🎯 โหมดฝึกทำ (ดูเฉลยได้ทันที)";
+    btn.style.borderColor = "var(--border)";
+  }
+}
+
+// ==================== STOPWATCH TIMER ====================
+let secondsElapsed = 0;
+function startTimer() {
+  setInterval(() => {
+    secondsElapsed++;
+    const m = String(Math.floor(secondsElapsed / 60)).padStart(2, "0");
+    const s = String(secondsElapsed % 60).padStart(2, "0");
+    document.getElementById("timerDisplay").textContent = `⏱️ ${m}:${s}`;
+  }, 1000);
+}
+
+// ==================== RENDER VOCABULARY TABLES ====================
+function renderVocabTables() {
+  ["ch1", "ch2", "ch3", "ch4", "ch5"].forEach(ch => {
+    const wrap = document.getElementById(`vocab-table-${ch}`);
+    if (!wrap) return;
+    const rows = VOCAB_DATA[ch].map(v => `
+      <tr>
+        <td><strong>${v.term}</strong><br><span class="term-tag">${v.tag}</span></td>
+        <td>${v.th}</td>
+        <td>${v.def}</td>
+      </tr>
+    `).join("");
+    wrap.innerHTML = `
+      <table>
+        <thead><tr><th>English Term (คำศัพท์)</th><th>Thai Meaning (ความหมาย)</th><th>Context &amp; Usage (คำอธิบายเพิ่มเติม)</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    `;
+  });
+}
+
+let maskFlashcards = false;
+function toggleFlashcardMask() {
+  maskFlashcards = !maskFlashcards;
+  const btn = document.getElementById("flashcardMaskBtn");
+  btn.textContent = maskFlashcards ? "👁️ แสดงคำแปลทั้งหมด" : "🙈 ซ่อนคำแปล (โหมดทายศัพท์)";
+  renderMasterVocab();
+}
+
+function renderMasterVocab() {
+  const query = (document.getElementById("vocabSearch")?.value || "").toLowerCase();
+  const filter = document.getElementById("vocabChapterFilter")?.value || "all";
+  const grid = document.getElementById("masterVocabGrid");
+  if (!grid) return;
+
+  const chLabels = {
+    ch1: "Ch.1 Product",
+    ch2: "Ch.2 Place & Channel",
+    ch3: "Ch.3 Pricing",
+    ch4: "Ch.4 Communication",
+    ch5: "Ch.5 Digital & Future"
+  };
+  let items = [];
+  Object.keys(VOCAB_DATA).forEach(ch => {
+    if (filter !== "all" && filter !== ch) return;
+    VOCAB_DATA[ch].forEach(v => {
+      if (!query || v.term.toLowerCase().includes(query) || v.th.toLowerCase().includes(query) || v.def.toLowerCase().includes(query)) {
+        items.push({ ...v, chLabel: chLabels[ch] });
+      }
+    });
+  });
+
+  grid.innerHTML = items.map(v => `
+    <div class="vocab-card ${maskFlashcards ? 'masked' : ''}" onclick="this.classList.toggle('revealed')">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+        <span class="ch-tag" style="font-size:0.72rem;">${v.chLabel}</span>
+        <span class="term-tag">${v.tag}</span>
+      </div>
+      <div style="font-size:1.08rem; font-weight:800; margin:0.4rem 0 0.25rem;">${v.term}</div>
+      <div class="v-meaning" style="color:var(--primary); font-weight:700; margin-bottom:0.35rem;">${v.th}</div>
+      <div class="v-def" style="font-size:0.86rem; color:var(--text-muted);">${v.def}</div>
+    </div>
+  `).join("");
+}
+
+// ==================== RENDER & INTERACT WITH SUBJECTIVE EXERCISES ====================
+function renderQuiz(ch) {
+  const container = document.getElementById(`questions-${ch}`);
+  if (!container) return;
+  const list = QUIZ_DATA[ch];
+  const isChapterSubmitted = !!state.submitted[ch];
+
+  container.innerHTML = list.map((item, idx) => {
+    const savedText = state.typed[item.id] || "";
+    const isRevealed = !!state.revealed[item.id] && (!state.examMode || isChapterSubmitted);
+    const isMastered = !!state.mastered[item.id];
+    const badgeCls = item.isApplied ? "q-applied" : "q-basic";
+
+    const revealBtnHtml = (state.examMode && !isChapterSubmitted)
+      ? `<span style="font-size:0.82rem; color:var(--warning); font-weight:600;">🔒 โหมดจำลองสอบ: กด "เฉลยทั้งหมดในบทนี้" เมื่อทำครบ</span>`
+      : `<button class="btn-sm ${isRevealed ? 'btn-primary' : ''}" onclick="toggleRevealAnswer('${ch}', '${item.id}')">
+           ${isRevealed ? '🙈 ซ่อนแนวคำตอบ' : '💡 ดูแนวคำตอบ (Sample Answer)'}
+         </button>`;
+
+    return `
+      <div class="q-item ${isMastered ? 'completed' : ''}" id="box-${item.id}" data-applied="${item.isApplied}">
+        <div class="q-meta">
+          <span class="q-badge ${badgeCls}">${item.badge}</span>
+          <label style="font-size:0.82rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:0.35rem; color:var(--success);">
+            <input type="checkbox" ${isMastered ? 'checked' : ''} onchange="toggleMastered('${ch}', '${item.id}', this.checked)">
+            ติ๊กเมื่อตรวจ/เข้าใจข้อนี้แล้ว
+          </label>
+        </div>
+        <div class="q-title">${idx + 1}. ${item.q_th}</div>
+        <div class="q-en">${item.q_en}</div>
+        <textarea class="subj-textarea" placeholder="พิมพ์คำตอบวิเคราะห์ของคุณที่นี่ (ระบบบันทึกให้อัตโนมัติ)..." oninput="saveTypedAnswer('${item.id}', this.value)">${savedText}</textarea>
+        <div class="q-actions">
+          ${revealBtnHtml}
+          <span style="font-size:0.78rem; color:var(--text-muted);" id="saved-hint-${item.id}">${savedText.trim() ? '💾 บันทึกคำตอบแล้ว' : ''}</span>
+        </div>
+        <div class="explanation ${isRevealed ? 'show' : ''}">
+          ${item.ans_html}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function saveTypedAnswer(qId, text) {
+  state.typed[qId] = text;
+  saveState();
+  const hint = document.getElementById(`saved-hint-${qId}`);
+  if (hint) hint.textContent = text.trim() ? "💾 บันทึกคำตอบแล้ว" : "";
+  updateScores();
+}
+
+function toggleRevealAnswer(ch, qId) {
+  state.revealed[qId] = !state.revealed[qId];
+  saveState();
+  renderQuiz(ch);
+}
+
+function toggleMastered(ch, qId, checked) {
+  state.mastered[qId] = checked;
+  saveState();
+  const box = document.getElementById(`box-${qId}`);
+  if (box) box.classList.toggle("completed", checked);
+  updateScores();
+}
+
+function revealAllChapterAnswers(ch) {
+  state.submitted[ch] = true;
+  QUIZ_DATA[ch].forEach(q => {
+    state.revealed[q.id] = true;
+  });
+  saveState();
+  renderQuiz(ch);
+  updateScores();
+}
+
+function resetChapterQuiz(ch) {
+  QUIZ_DATA[ch].forEach(q => {
+    delete state.typed[q.id];
+    delete state.revealed[q.id];
+    delete state.mastered[q.id];
+  });
+  delete state.submitted[ch];
+  saveState();
+  renderQuiz(ch);
+  updateScores();
+}
+
+function resetAllProgress() {
+  state.typed = {};
+  state.revealed = {};
+  state.mastered = {};
+  state.submitted = {};
+  saveState();
+  ["ch1", "ch2", "ch3", "ch4", "ch5"].forEach(ch => renderQuiz(ch));
+  updateScores();
+}
+
+function shuffleChapterQuiz(ch) {
+  const arr = QUIZ_DATA[ch];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  renderQuiz(ch);
+}
+
+function toggleAppliedOnly(ch, btn) {
+  const active = btn.classList.toggle("btn-primary");
+  QUIZ_DATA[ch].forEach(item => {
+    const box = document.getElementById(`box-${item.id}`);
+    if (!box) return;
+    box.classList.toggle("hidden-filter", active && !item.isApplied);
+  });
+}
+
+function updateScores() {
+  let totalTyped = 0;
+  let totalMastered = 0;
+
+  ["ch1", "ch2", "ch3", "ch4", "ch5"].forEach((ch, idx) => {
+    let chMastered = 0;
+    QUIZ_DATA[ch].forEach(item => {
+      if ((state.typed[item.id] || "").trim().length > 0) totalTyped++;
+      if (state.mastered[item.id]) {
+        chMastered++;
+        totalMastered++;
+      }
+    });
+    const el = document.getElementById(`score-${ch}`);
+    if (el) el.textContent = `ตรวจ/เข้าใจแล้วบทที่ ${idx + 1}: ${chMastered} / 10 ข้อ`;
+  });
+
+  const pct = Math.round((totalMastered / 50) * 100);
+  document.getElementById("globalTypedPill").textContent = `✍️ พิมพ์ตอบแล้ว: ${totalTyped} / 50 ข้อ`;
+  document.getElementById("globalCheckedPill").textContent = `✅ ตรวจเฉลย/เข้าใจแล้ว: ${totalMastered} / 50 ข้อ (${pct}%)`;
+}
+</script>
+</body>
+</html>
